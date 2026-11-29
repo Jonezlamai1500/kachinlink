@@ -17,9 +17,9 @@ input:focus,textarea:focus{border-color:var(--gold)}
 textarea{resize:none}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .fl{fill:currentColor;stroke:none}
-.m .ic{width:14px;height:14px}
+.m .ic{width:14px;height:14px;vertical-align:-2px}
 .btn{background:linear-gradient(135deg,#ff4d57,#d9232d);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(217,35,45,.3)}
-.btn.g{background:linear-gradient(135deg,#f3c95f,#e0a62b);color:#1a1a1a;box-shadow:none}.btn.gr{background:linear-gradient(135deg,#2fd081,#1a9a5c);box-shadow:none}
+.btn.g{background:linear-gradient(135deg,#f3c95f,#e0a62b);color:#1a1a1a;box-shadow:none}.btn.gr{background:linear-gradient(135deg,#2fd081,#1a9a5c);color:#fff;box-shadow:none}
 .btn.s{background:var(--c2);color:var(--ink);box-shadow:none}.btn.w{width:100%;margin:5px 0}.btn.sm{padding:7px 13px;font-size:13px}.btn:disabled{opacity:.5}
 .card{background:var(--c);border:1px solid var(--bd);border-radius:22px;margin-bottom:14px;box-shadow:var(--sh)}
 .p{padding:14px}.r{display:flex;gap:10px;align-items:center}.m{color:var(--mut);font-size:12px}.sp{flex:1;min-width:0}
@@ -27,23 +27,27 @@ textarea{resize:none}
 .aw{position:relative;display:inline-block;line-height:0;flex:none}
 .dot{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#31c552;border:2px solid var(--c)}
 .logo{font-size:22px;font-weight:800;letter-spacing:.2px}.logo .a{color:#ff4d57}.logo .b{color:#2fd081}
-#boot{text-align:center;margin-top:30vh;font-size:32px}
+#boot{text-align:center;margin-top:30vh;font-size:32px;font-weight:800}
 #auth{width:calc(100% - 48px);max-width:340px;margin:9vh auto;padding:24px 18px;background:var(--c);border:1px solid var(--bd);border-radius:26px;text-align:center;box-shadow:var(--sh)}
-#hd{position:sticky;top:0;z-index:30;background:rgba(12,35,24,.82);backdrop-filter:blur(14px);padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;color:#f2f4ee}
+#hd{position:sticky;top:0;z-index:30;background:rgba(12,35,24,.86);backdrop-filter:blur(14px);padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;color:#f2f4ee}
 #hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#e5343d 50%,#22b56b 50%)}
-.ib{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--mut);position:relative;flex:none}
+#hd .logo{font-size:19px;white-space:nowrap;flex:none}
+#hd .r{gap:4px}
+.ib{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--mut);position:relative;flex:none}
 #hd .ib{color:#fff;background:rgba(255,255,255,.1)}
-.bdg{position:absolute;top:-2px;right:-2px;background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 6px;font-weight:700;border:2px solid #0c2318}
+.sq{flex:1;min-width:0;margin:0 0 0 12px;padding:8px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:14px}
+.sq::placeholder{color:#b9cbbf}
+.bdg{position:absolute;top:-2px;right:-2px;background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 6px;font-weight:700;border:2px solid #0c2318;font-style:normal}
 #app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:104px}
 #main{padding:14px}
 #mnu{position:fixed;top:62px;right:10px;width:220px;z-index:40;padding:6px}
 .mi{display:flex;gap:12px;align-items:center;width:100%;padding:11px 12px;border-radius:12px;font-weight:600;text-align:left;color:inherit;text-decoration:none}
 .mi:active{background:var(--c2)}.mi.rd{color:#ff6b73}
-.weave{height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 12px,#fff 12px 16px,var(--gold) 16px 28px,#fff 28px 32px);border-radius:22px 22px 0 0}
 .pt{padding:2px 16px 12px;white-space:pre-wrap;word-break:break-word;line-height:1.5}
 .media{width:100%;max-height:480px;object-fit:cover;display:block}
 .shared{margin:0 14px 12px;border:1px solid var(--bd);border-radius:16px;padding:12px;background:var(--c2)}
-.sum{display:flex;justify-content:space-between;padding:0 16px 10px;color:var(--mut);font-size:13px}
+.shared .media{margin:0 0 8px;border-radius:12px}
+.sum{display:flex;justify-content:space-between;padding:6px 16px 10px;color:var(--mut);font-size:13px}
 .acts{display:flex;border-top:1px solid var(--bd);padding:2px 6px}
 .acts>*{flex:1}.acts button{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 4px;font-weight:700;color:var(--mut);font-size:14px;border-radius:12px}
 .acts button:active{background:var(--c2)}
@@ -54,41 +58,50 @@ textarea{resize:none}
 .pw{position:relative}
 .pm{position:absolute;right:0;top:42px;z-index:10;min-width:230px;background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:6px;box-shadow:var(--sh)}
 .cmt{display:flex;gap:8px;padding:6px 14px}.cmt div{background:var(--c2);border-radius:16px;padding:8px 12px;font-size:14px}
-.fake{flex:1;text-align:left;background:var(--c2);color:var(--mut);padding:12px 16px;border-radius:999px}
-#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:calc(100% - 20px);max-width:540px;background:rgba(12,35,24,.9);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:30px;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:9px 6px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.fake{flex:1;text-align:left;background:var(--c2);color:var(--mut);padding:12px 16px;border-radius:999px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:calc(100% - 20px);max-width:540px;background:rgba(12,35,24,.92);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:30px;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:9px 6px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #nav button{display:flex;flex-direction:column;align-items:center;gap:3px;color:#b5c7bb;font-size:11px;font-weight:700}
 #nav button.on{color:var(--gold)}
-#nav .fab{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ff4d57,#c9202a);color:#fff;margin:-30px auto 0;border:5px solid #0c2318;justify-content:center;box-shadow:0 0 18px rgba(229,52,61,.6)}
+#nav .fab{width:56px;height:56px;border-radius:50%;background:linear-gradient(90deg,var(--red) 50%,var(--grn) 50%);color:#fff;margin:-30px auto 0;border:5px solid #0c2318;justify-content:center;box-shadow:0 0 18px rgba(34,181,107,.5);transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+#nav .fab.open{transform:rotate(225deg)}
+#tp{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:35;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:360px}
+#tp button{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;padding:12px 6px;border-radius:20px;background:var(--c);color:var(--ink);border:1px solid var(--bd);box-shadow:var(--sh);font-weight:700;font-size:13px;animation:up .25s both}
+#tp .e{font-size:26px}
+@keyframes up{from{opacity:0;transform:translateY(14px) scale(.8)}}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:560px;background:var(--bg);border:1px solid var(--bd);border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow-y:auto}
-#co{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+#co{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;max-width:560px;margin:0 auto}
 .coh{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--bd)}
 #co textarea{flex:1;border:0;font-size:19px;padding:8px 16px;margin:0;background:transparent;border-radius:0}
-.cof{padding:12px;border-top:1px solid var(--bd)}.chip{display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:14px;background:var(--c2);font-weight:700;cursor:pointer}
+.cof{padding:12px;border-top:1px solid var(--bd)}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:14px;background:var(--c2);font-weight:700;cursor:pointer}
+.chip.on{background:var(--gold);color:#1a1a1a}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .vsel{width:auto;padding:5px 10px;margin:2px 0 0;font-size:13px;border-radius:999px}
 #map{position:relative;z-index:0;height:56vh;margin:14px;border-radius:24px;overflow:hidden;box-shadow:var(--sh)}
 .pin{position:relative}.pin i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 5px rgba(232,184,74,.35)}.pin.on i{background:var(--red);box-shadow:0 0 0 5px rgba(229,52,61,.4)}
 .pin span{position:absolute;left:13px;top:-10px;white-space:nowrap;color:#fff;font:700 12px system-ui;text-shadow:0 1px 3px #000,0 0 6px #000}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--c);border:1px solid var(--bd);border-radius:18px;margin-top:10px;font-weight:600;width:100%;color:inherit;text-decoration:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--c);border:1px solid var(--bd);border-radius:18px;margin-top:10px;font-weight:600;width:100%;color:inherit;text-decoration:none;text-align:left}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;background:var(--c);border:1px solid var(--bd);border-radius:20px}
 .seg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;font-weight:700;color:var(--mut);font-size:13px}.seg .on{background:var(--gold);color:#1a1a1a}
+.seg button.sell{color:#ff6b73}.seg button.buy{color:#2fd081}
+.seg button.sell.on{background:var(--red);color:#fff}.seg button.buy.on{background:var(--grn);color:#fff}
 .tg{position:relative;width:48px;height:28px;flex:none}.tg input{opacity:0;width:100%;height:100%;margin:0;position:absolute;z-index:1}
 .tg i{position:absolute;inset:0;background:#556;border-radius:99px;transition:.2s}.tg i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
 .tg input:checked+i{background:var(--grn)}.tg input:checked+i::after{left:23px}
 .h{color:var(--gold);font-weight:700;font-size:14px;margin:18px 4px 8px}
-.nt{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--c);border:1px solid var(--bd);border-radius:18px;margin-bottom:10px;font-size:14px}.nt.fr{border-color:var(--gold)}
+.nt{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--c);border:1px solid var(--bd);border-radius:18px;margin-bottom:10px;font-size:14px;cursor:pointer}.nt.fr{border-color:var(--gold)}
 .cover{height:120px;background:linear-gradient(120deg,var(--red) 50%,var(--grn) 50%);border-radius:22px 22px 0 0}
 .big{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--c);background:#4a5a50}
 .pc{text-align:center;padding:0 16px 16px;margin-top:-48px}.bio{font-size:14px;margin:4px 0 6px;white-space:pre-wrap}
-.stories{display:flex;gap:10px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
-.sc{position:relative;flex:none;width:100px;height:168px;border-radius:18px;overflow:hidden;cursor:pointer;background:#345;color:#fff}
-.sc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.sc .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sc .ring{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:50%;border:3px solid var(--grn);object-fit:cover;z-index:2}
-.sc .stx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-weight:700;font-size:14px;z-index:1;word-break:break-word}
-.sc span{position:absolute;left:8px;right:8px;bottom:8px;font-size:12px;font-weight:700;z-index:2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.sc.cr{background:var(--c);border:1px dashed var(--gold);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12px;font-weight:700}.sc.cr::after{display:none}.sc.cr span{position:static;white-space:normal}
-.spv{height:240px;border-radius:20px;overflow:hidden}.spv textarea{height:100%;background:transparent;border:0;color:#fff;text-align:center;font-size:22px;font-weight:800;padding-top:90px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px}.pg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 0;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.sc{position:relative;flex:none;width:76px;height:76px;border-radius:50%;margin-bottom:28px;cursor:pointer;background:conic-gradient(var(--red) 0 50%,var(--grn) 0 100%)}
+.sc .ring{position:absolute;inset:3px;width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);background:#4a5a50}
+.sc span{position:absolute;left:-10px;right:-10px;bottom:-22px;text-align:center;font-size:12px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sc.cr{background:var(--c);border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.spv{height:240px;border-radius:20px;overflow:hidden}.spv textarea{height:100%;background:transparent;border:0;color:#fff;text-align:center;font-size:22px;font-weight:800;padding-top:90px;margin:0}
 .cdot{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.5)}
 #sv{position:fixed;inset:0;z-index:80;background:#000;max-width:460px;margin:0 auto}
 .svb{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:4px;z-index:3}
@@ -96,19 +109,33 @@ textarea{resize:none}
 .svb i::after{content:"";position:absolute;top:0;bottom:0;left:0;right:100%;background:#fff}.svb i.f::after{right:0}.svb i.a::after{animation:pf 5s linear forwards}
 @keyframes pf{to{right:0}}
 .svh{position:absolute;top:18px;left:0;right:0;display:flex;align-items:center;gap:10px;padding:0 12px;z-index:3;color:#fff}
+.svx{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .svc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.svc img{width:100%;height:100%;object-fit:contain}
 .svt{position:absolute;color:#fff;font-size:26px;font-weight:800;text-align:center;padding:24px;white-space:pre-wrap;word-break:break-word;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.svt.cap{bottom:90px;font-size:18px;background:rgba(0,0,0,.45);border-radius:12px;left:16px;right:16px;padding:10px}
-.svz{position:absolute;top:80px;bottom:0;z-index:2}
-.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mc{background:var(--c);border:1px solid var(--bd);border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:var(--sh)}
-.mc .im{width:100%;height:130px;object-fit:cover;background:var(--c2);display:block}
-.pr{color:var(--gold);font-weight:800;margin:3px 0}
-.chat{height:calc(100vh - 330px);min-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:14px;background:var(--bg)}
+.svt.cap{bottom:130px;font-size:18px;background:rgba(0,0,0,.45);border-radius:12px;left:16px;right:16px;padding:10px}
+.svz{position:absolute;top:80px;bottom:0;z-index:2}.svz.l{left:0;width:35%}.svz.r{right:0;width:65%}
+.svr{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:24px 12px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.65));display:flex;flex-direction:column;align-items:center;gap:8px}
+.svr .em{display:flex;gap:6px;background:rgba(0,0,0,.45);border-radius:30px;padding:6px 10px}
+.svr .em span{font-size:28px;cursor:pointer;padding:2px 4px;border-radius:50%}.svr .em span.on{background:rgba(255,255,255,.3)}
+.svr .who{color:#fff;font-size:13px;text-align:center}
+.pr{color:var(--gold);font-weight:800;margin:3px 0;padding:0 16px}
+.badge{display:inline-flex;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#fff}.badge.sell{background:var(--red)}.badge.buy{background:var(--grn)}
+.bw{padding:12px 16px 4px}.mt{font-size:17px;font-weight:800;padding:2px 16px 0}
+.cd{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:var(--c2);font-size:12px;font-weight:700;color:var(--mut);text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 12px}
+.shared .bw,.shared .mt,.shared .pr,.shared .chips,.shared .pt{padding-left:0;padding-right:0}
+.mph{display:flex;align-items:center;justify-content:center;height:190px;border-radius:20px;background:var(--c2) center/cover;border:2px dashed var(--bd);overflow:hidden;cursor:pointer;color:var(--mut);font-weight:700;margin-bottom:12px}
+.tsw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tsw button{padding:12px;border-radius:16px;font-weight:800;background:var(--c2);color:var(--mut)}
+.tsw .sell.on{background:var(--red);color:#fff}.tsw .buy.on{background:var(--grn);color:#fff}
+.chat{height:calc(100vh - 340px);min-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:14px}
 .msg{max-width:80%;background:var(--c2);padding:9px 14px;border-radius:20px 20px 20px 4px;font-size:15px;align-self:flex-start;word-break:break-word}
+.msg img{max-width:100%;border-radius:12px;display:block}
 .msg.me{background:linear-gradient(135deg,#2fd081,#1a9a5c);color:#fff;align-self:flex-end;border-radius:20px 20px 4px 20px}
-.emp{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:8px 12px;border-top:1px solid var(--bd);font-size:24px;text-align:center}
-.emp span{cursor:pointer;padding:3px}
+.emp{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:8px 12px;border-top:1px solid var(--bd);font-size:24px;text-align:center}.emp span{cursor:pointer;padding:3px}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:10px}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#off{position:fixed;left:0;right:0;bottom:88px;z-index:99;text-align:center;padding:7px;font-size:13px;font-weight:700;color:#fff;background:#444}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -121,17 +148,17 @@ textarea{resize:none}
 <symbol id="i-like" viewBox="0 0 24 24"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zM7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></symbol>
 <symbol id="i-cmt" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4c-5 0-8 1.5-10 5 .5-6 4-10 10-10z"/></symbol>
-<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="19" cy="12" r="1.9" fill="currentColor"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.2 5 2.6 5 5.8"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
@@ -147,11 +174,11 @@ textarea{resize:none}
 
 <div id="auth" hidden>
   <div class="logo" style="font-size:32px"><span class="a">Kachin</span> <span class="b">Link</span></div>
-  <input id="rn" data-ph="phName" hidden style="margin-top:14px">
-  <input id="em" type="email" data-ph="phEmail" style="margin-top:14px">
-  <input id="pw" type="password" data-ph="phPw">
+  <input id="rn" hidden style="margin-top:14px">
+  <input id="em" type="email" style="margin-top:14px">
+  <input id="pw" type="password">
   <button class="btn g w" id="go"></button>
-  <div class="m" data-i="or"></div>
+  <div class="m" id="orx"></div>
   <button class="btn s w" id="gg"><svg class="ic fl"><use href="#i-g"/></svg>Google</button>
   <button class="btn w" id="fbb" style="background:#1877f2;box-shadow:none"><svg class="ic fl"><use href="#i-fb"/></svg>Facebook</button>
   <div id="err" style="color:#ff6b73;font-size:13px;margin:4px 0"></div>
@@ -161,31 +188,32 @@ textarea{resize:none}
 <div id="app" hidden>
   <header id="hd">
     <div class="logo"><span class="a">Kachin</span> <span class="b">Link</span></div>
+    <input id="q" class="sq">
     <div class="r">
       <button class="ib" data-v="alerts"><svg class="ic"><use href="#i-bell"/></svg><i class="bdg" id="ab" hidden></i></button>
-      <button class="ib" data-v="chat"><svg class="ic"><use href="#i-cmt"/></svg></button>
+      <button class="ib" data-v="chat"><svg class="ic"><use href="#i-cmt"/></svg><i class="bdg" id="cb" hidden></i></button>
       <button class="ib" id="mb"><svg class="ic"><use href="#i-menu"/></svg></button>
     </div>
   </header>
-  <div id="mnu" class="card" hidden>
-    <button class="mi" data-v="me"><svg class="ic"><use href="#i-me"/></svg><span data-i="profile"></span></button>
-    <button class="mi" data-v="set"><svg class="ic"><use href="#i-gear"/></svg><span data-i="setT"></span></button>
-    <a class="mi" href="/privacy.html"><svg class="ic"><use href="#i-lock"/></svg><span data-i="policy"></span></a>
-    <button class="mi rd" data-out><svg class="ic"><use href="#i-out"/></svg><span data-i="logout"></span></button>
-  </div>
+  <div id="mnu" class="card" hidden></div>
   <main id="main"></main>
-  <section id="s-map" hidden><div id="map"></div><div id="mlist" style="padding:0 14px"></div></section>
-  <nav id="nav">
-    <button data-v="home"><svg class="ic"><use href="#i-home"/></svg><span data-i="tHome"></span></button>
-    <button data-v="map"><svg class="ic"><use href="#i-map"/></svg><span data-i="tMap"></span></button>
-    <button class="fab" data-new><svg class="ic" style="width:28px;height:28px"><use href="#i-plus"/></svg></button>
-    <button data-v="mkt"><svg class="ic"><use href="#i-bag"/></svg><span data-i="tMkt"></span></button>
-    <button data-v="me"><svg class="ic"><use href="#i-me"/></svg><span data-i="tMe"></span></button>
-  </nav>
-  <div class="ov" id="sh" hidden><div class="sheet" id="shc"></div></div>
-  <div id="co" hidden></div>
-  <div id="sv" hidden></div>
+  <section id="s-map" hidden>
+    <div id="map"></div>
+    <div style="padding:0 14px"><button class="btn sm g" id="loc"></button></div>
+    <div id="mlist" style="padding:0 14px"></div>
+  </section>
+  <div id="tp" hidden></div>
+  <nav id="nav"></nav>
 </div>
+
+<div id="co" hidden></div>
+<div id="ov" class="ov" hidden><div class="sheet" id="sh"></div></div>
+<div id="sv" hidden>
+  <div class="svb" id="svb"></div><div class="svh" id="svh"></div><div class="svc" id="svc"></div><div class="svr" id="svr"></div>
+  <div class="svz l" data-sz="-1"></div><div class="svz r" data-sz="1"></div>
+</div>
+<div id="lb" hidden><img></div>
+<div id="off" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
@@ -196,245 +224,559 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 const app=initializeApp({apiKey:"AIzaSyDYL20rK-JgxxOIMVaQwTurlVinXBL9q4k",authDomain:"jinghpaw-link.firebaseapp.com",projectId:"jinghpaw-link",storageBucket:"jinghpaw-link.firebasestorage.app",messagingSenderId:"790888296721",appId:"1:790888296721:web:1f238b0be41ac85d631cb0"});
 const auth=initializeAuth(app,{persistence:[indexedDBLocalPersistence,browserLocalPersistence],popupRedirectResolver:browserPopupRedirectResolver});
 const db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+
+// ---------- helpers ----------
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const I=(n,c="")=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
-const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-const DEF="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23bcc0c4' width='40' height='40'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%23fff'/%3E%3Cellipse cx='20' cy='37' rx='13' ry='11' fill='%23fff'/%3E%3C/svg%3E";
-const RX=["👍","❤️","😂","😮","😢","😡"],EM=["😀","😂","🥰","😍","😘","😊","😎","🤔","😢","😭","😡","👍","👏","🙏","🔥","❤️","🎉","💪","🙌","😴","🤗","😅","🥳","💯"];
-const BG=["linear-gradient(135deg,#e5343d,#a5171f)","linear-gradient(135deg,#22b56b,#12744a)","linear-gradient(135deg,#6a11cb,#2575fc)","linear-gradient(135deg,#f7971e,#ffd200)","linear-gradient(135deg,#232526,#414345)"];
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}};
+let lang=ls("lang")||"my";
+const T=(m,e)=>lang==="my"?m:e;
+const I=(n,s="")=>`<svg class="ic"${s?` style="${s}"`:""}><use href="#i-${n}"/></svg>`;
+const EMO=["👍","❤️","😂","😮","😢","😡"];
+const FACES=["😀","😂","😍","🥰","😎","😭","😡","👍","🙏","❤️","🔥","🎉","😴","🤔","😅","🙌"];
+const DEF="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23788a80' width='40' height='40'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%23fff'/%3E%3Cellipse cx='20' cy='37' rx='13' ry='11' fill='%23fff'/%3E%3C/svg%3E";
+const BG=["linear-gradient(135deg,#e8343e,#d9232d)","linear-gradient(135deg,#27b567,#1f9d55)","linear-gradient(135deg,#6a11cb,#2575fc)","linear-gradient(135deg,#f7971e,#ffd200)","linear-gradient(135deg,#232526,#414345)"];
+const CATS=[["home","🏠","ပင်မ","Home"],["news","📰","သတင်း","News"],["edu","🎓","ပညာရေး","Education"],["sport","⚽","အားကစား","Sport"],["know","💡","အသိပညာ","Knowledge"]];
+const VIS=[["public","globe"],["friends","users"],["private","lock"]];
+const vlab=v=>v==="private"?T("ကိုယ်တိုင်သာ (Only me)","Only me"):v==="friends"?T("သူငယ်ချင်းများ","Friends"):T("အားလုံး (Public)","Public");
+const PLACES=[["Myitkyina","မြစ်ကြီးနား",25.383,97.396],["Bhamo","ဗန်းမော်",24.265,97.236],["Putao","ပူတာအို",27.333,97.417],["Hpakant","ဖားကန့်",25.617,96.317],["Mohnyin","မိုးညှင်း",24.775,96.372],["Indawgyi Lake","အင်းတော်ကြီးကန်",25.15,96.33],["Sumprabum","ဆွမ်ပရာဘွမ်",26.567,97.533],["Tanai","တနိုင်း",26.35,96.717]];
 
-const D={
-my:{login:"ဝင်မယ်",create:"အကောင့်ဖွင့်မယ်",haveAcc:"အကောင့်ရှိပြီးသား - ဝင်မယ်",newAcc:"အကောင့်အသစ်ဖွင့်မယ်",or:"သို့မဟုတ်",phName:"နာမည်",phEmail:"Email",phPw:"စကားဝှက် (၆ လုံးအထက်)",
-tHome:"ပင်မ",tMap:"မြေပုံ",tMkt:"ဈေး",tMe:"ကျွန်ုပ်",mind:"ဘာတွေ စဉ်းစားနေလဲ?",newPost:"ပို့စ်အသစ်",post:"တင်မယ်",cancel:"မလုပ်တော့ဘူး",save:"သိမ်းမယ်",photo:"ဓာတ်ပုံ",
-like:"Like",share:"မျှဝေ",del:"ဖျက်မယ်",v_public:"အားလုံး (Public)",v_friends:"သူငယ်ချင်းများ",v_private:"ကိုယ်တိုင်သာ (Only me)",delAsk:"ဖျက်မလား?",shareAsk:"မှတ်ချက်ထည့်မလား?",noShare:"Public ပို့စ်ကိုသာ မျှဝေလို့ရပါတယ်",phCm:"မှတ်ချက်ရေးပါ... (Enter)",
-mapT:"ကချင်ပြည်နယ်",tapTown:"မြို့ကို နှိပ်ပါ",people:"ဦး",add:"ထည့်မယ်",isFr:"သူငယ်ချင်း",sent:"တောင်းပြီး",accept:"လက်ခံမယ်",msg:"စာပို့",
-alertsT:"အသိပေးချက်များ",noNotif:"အသိပေးချက် မရှိသေးပါ",nreact:"က သင့်ပို့စ်ကို Reaction ပေးသည်",ncomment:"က မှတ်ချက်ရေးသည်",nshare:"က သင့်ပို့စ်ကို မျှဝေသည်",nfriend:"က သူငယ်ချင်းဖြစ်ဖို့ တောင်းဆိုသည်",
-setT:"Settings",themeT:"အလင်း / အမှောင်",tLight:"အလင်း",tDark:"အမှောင်",tAuto:"စက်အတိုင်း",langT:"ဘာသာစကား",langV:"မြန်မာ",notifT:"အသိပေးချက်",nAl:"အသိပေးချက် ပြမယ်",privT:"ကိုယ်ရေးလုံခြုံမှု",findMe:"လူရှာရာမှာ ပေါ်မယ်",showOn:"အွန်လိုင်း မီးစိမ်း ပြမယ်",defVis:"ပို့စ်အသစ်၏ privacy",policy:"Privacy Policy",logout:"ထွက်မယ်",profile:"ကျွန်ုပ်၏ Profile",edit:"ပြင်မယ်",town:"မြို့ ရွေးပါ",chgAv:"ပုံပြောင်းမယ်",bio:"Bio (မိတ်ဆက်)",noPost:"ပို့စ်မရှိသေးပါ",
-chatT:"စကားပြော",typeMsg:"စာရိုက်ပါ...",active:"အွန်လိုင်း",st:"My Day",addSt:"My Day တင်မယ်",stPh:"စာရေးပါ...",share2:"မျှဝေမယ်",
-sellBtn:"ရောင်းမယ်",sellT:"ပစ္စည်းတင်မယ်",pTitle:"ပစ္စည်းအမည်",pPrice:"ဈေး (ကျပ်)",ks:"ကျပ်",mktEmpty:"ပစ္စည်း မရှိသေးပါ"},
-en:{login:"Login",create:"Create account",haveAcc:"Have an account? Login",newAcc:"Create new account",or:"or",phName:"Name",phEmail:"Email",phPw:"Password (min 6)",
-tHome:"Home",tMap:"Map",tMkt:"Market",tMe:"Me",mind:"What's on your mind?",newPost:"Create post",post:"Post",cancel:"Cancel",save:"Save",photo:"Photo",
-like:"Like",share:"Share",del:"Delete",v_public:"Public",v_friends:"Friends",v_private:"Only me",delAsk:"Delete this?",shareAsk:"Add a comment?",noShare:"Only public posts can be shared",phCm:"Write a comment... (Enter)",
-mapT:"Kachin State",tapTown:"Tap a town",people:"people",add:"Add",isFr:"Friends",sent:"Requested",accept:"Accept",msg:"Message",
-alertsT:"Notifications",noNotif:"No notifications yet",nreact:"reacted to your post",ncomment:"commented on your post",nshare:"shared your post",nfriend:"sent you a friend request",
-setT:"Settings",themeT:"Light / Dark",tLight:"Light",tDark:"Dark",tAuto:"System",langT:"Language",langV:"English",notifT:"Notifications",nAl:"Show notifications",privT:"Privacy",findMe:"Show me in people search",showOn:"Show my online status",defVis:"Default privacy for new posts",policy:"Privacy Policy",logout:"Logout",profile:"My Profile",edit:"Edit",town:"Choose town",chgAv:"Change photo",bio:"Bio",noPost:"No posts yet",
-chatT:"Chats",typeMsg:"Type a message...",active:"Active now",st:"My Day",addSt:"Add to My Day",stPh:"Type something...",share2:"Share",
-sellBtn:"Sell",sellT:"List an item",pTitle:"Item name",pPrice:"Price (Ks)",ks:"Ks",mktEmpty:"No items yet"}};
-let lang=ls("lang")||"my";const t=k=>D[lang][k]||D.my[k]||k;
+let me=null,users={},posts=[],mkt=[],stories=[],friends=[],notifs=[],comments={},openC=new Set(),lastM={},dmW=new Set();
+let cur="home",topic=null,q="",view=null,bk="home",ptab="posts",peer=null,dmMsgs=[],unDM=null,mseg="all",fullR=true,rq=0;
+let sv={uid:null,i:0},svT=null,sg={},fresh=new Set(),reg=false,started=false,posting=false;
+let pcat="home",pfile=null,sBg=0,sFile=null,sURL="",mc={},sat=ls("sat")!=="0";
+const pm={pub:[],mine:[],fr:{}},frU={};
 
-const TW=[["Putao","ပူတာအို",27.33,97.41],["Sumprabum","ဆွမ်ပရာဘွမ်",26.55,97.50],["Chipwi","ချီဖွေ",25.98,98.11],["Tanai","တနိုင်း",26.35,96.72],["Hpakant","ဖားကန့်",25.62,96.31],["Waingmaw","ဝိုင်းမော်",25.38,97.50],["Myitkyina","မြစ်ကြီးနား",25.38,97.40],["Mogaung","မိုးကောင်း",25.30,96.93],["Mohnyin","မိုးညှင်း",24.78,96.37],["Bhamo","ဗန်းမော်",24.27,97.23],["Shwegu","ရွှေကူ",24.22,96.83]];
-const VI={public:"globe",friends:"users",private:"lock"};
-const VO=s=>["public","friends","private"].map(v=>`<option value="${v}" ${v==s?"selected":""}>${t("v_"+v)}</option>`).join("");
+const U=id=>users[id]||{name:"User",photo:""};
+const av=id=>U(id).photo||DEF;
+const on=id=>id===me?.uid||(Date.now()-(U(id).lastSeen||0)<150000);
+const avw=(id,c="av")=>`<span class="aw"><img class="${c}" src="${esc(av(id))}">${on(id)?'<i class="dot"></i>':""}</span>`;
+const ts=x=>x?.createdAt?.toMillis?.()||Date.now();
+const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?T("ခုနလေးက","just now"):m<60?T(`${m} မိနစ်က`,`${m} min ago`):m<1440?T(`${Math.floor(m/60)} နာရီက`,`${Math.floor(m/60)} hr ago`):T(`${Math.floor(m/1440)} ရက်က`,`${Math.floor(m/1440)} d ago`)};
+const when=t=>t?.toDate?t.toDate().toLocaleString(lang==="my"?"my-MM":"en-US",{dateStyle:"medium",timeStyle:"short"}):T("ယခုလေးတင်","Just now");
+const offl=()=>{if(navigator.onLine)return false;alert(T("📴 အင်တာနက် မရှိပါ။ ပြန်ရမှ လုပ်လို့ရပါမယ်။","📴 No internet connection."));return true};
+const act=async fn=>{if(offl())return;try{await fn()}catch(e){alert(e.message)}};
+const catOf=p=>CATS.some(c=>c[0]===p.cat)?p.cat:"home";
+const notify=(to,type,extra={})=>{if(!to||to===me.uid)return;addDoc(collection(db,"notifs"),{to,from:me.uid,type,...extra,read:false,createdAt:serverTimestamp()}).catch(()=>{})};
+function shrink(f,max,qq=.72){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",qq))};i.src=r.result};r.readAsDataURL(f)})}
+const sheet=h=>{$("#sh").innerHTML=h;$("#ov").hidden=false};
+const closeSheet=()=>{$("#ov").hidden=true;$("#sh").innerHTML=""};
+const R=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})};
 
-let me,users={},posts=[],cm={},openC=new Set(),friends=[],notifs=[],stories=[],listings=[],sg={},view="home",pu=null,sel=null,file=null,sf=null,sbg=0,fresh=new Set(),reg=false,started=false,peer=null,msgs=[],unM=null,svT,sv={u:null,i:0},mapo=null,mk={};
-const U=i=>users[i]||{name:"User"},av=i=>U(i).photo||DEF;
-const on=i=>U(i).showOn!==false&&(i==me?.uid||Date.now()-(U(i).lastSeen||0)<150000);
-const avw=(i,s=44)=>`<span class="aw"><img class="av" style="width:${s}px;height:${s}px" src="${esc(av(i))}">${on(i)?'<i class="dot"></i>':""}</span>`;
-const tm=p=>p.createdAt?.toDate?p.createdAt.toDate().toLocaleString(lang=="my"?"my-MM":"en-US",{dateStyle:"medium",timeStyle:"short"}):"…";
-const tms=p=>p.createdAt?.toMillis?.()||Date.now();
-const act=async f=>{try{await f()}catch(e){alert(e.message)}};
-const notify=(to,type,x={})=>{if(to&&to!==me.uid)addDoc(collection(db,"notifs"),{to,from:me.uid,type,...x,read:false,createdAt:serverTimestamp()}).catch(()=>{})};
-const keep=f=>{const el=document.activeElement,k=el?.dataset?.ci,v=el?.value;f();if(k){const i=$(`[data-ci="${k}"]`);if(i){i.value=v;i.focus()}}};
-function shrink(f,max,q=.72){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",q))};i.src=r.result};r.readAsDataURL(f)})}
+// ---------- theme ----------
+const applyTheme=()=>{const p=ls("th")||"auto",light=p==="light"||(p==="auto"&&matchMedia("(prefers-color-scheme:light)").matches);document.documentElement.classList.toggle("light",light);$("meta[name=theme-color]").content=light?"#eef2ec":"#0c2318"};
+applyTheme();
 
-// ---------- Theme / Language ----------
-const applyTh=()=>{const m=ls("th")||"dark";document.documentElement.classList.toggle("light",m=="light"||(m=="auto"&&!matchMedia("(prefers-color-scheme:dark)").matches))};applyTh();
-function applyLang(){document.documentElement.lang=lang;$$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));$("#go").textContent=t(reg?"create":"login");$("#sw").textContent=t(reg?"haveAcc":"newAcc");render()}
-const setLang=()=>{lang=lang=="my"?"en":"my";ls("lang",lang);applyLang()};
-
-// ---------- Auth ----------
-$("#sw").onclick=()=>{reg=!reg;$("#rn").hidden=!reg;applyLang()};
-$("#go").onclick=async()=>{$("#err").textContent="";const e=$("#em").value.trim(),p=$("#pw").value;
-  try{if(reg){const n=$("#rn").value.trim()||e.split("@")[0],c=await createUserWithEmailAndPassword(auth,e,p);await setDoc(doc(db,"users",c.user.uid),{name:n,photo:"",createdAt:serverTimestamp()})}else await signInWithEmailAndPassword(auth,e,p)}catch(x){$("#err").textContent=x.code||x.message}};
-const social=P=>async()=>{$("#err").textContent="";const pr=new P();
-  try{await signInWithPopup(auth,pr)}catch(x){
-    if(x.code=="auth/popup-blocked"||x.code=="auth/operation-not-supported-in-this-environment"){try{await signInWithRedirect(auth,pr)}catch(y){$("#err").textContent=y.code||y.message}}
-    else if(x.code!="auth/popup-closed-by-user")$("#err").textContent=x.code||x.message}};
-$("#gg").onclick=social(GoogleAuthProvider);$("#fbb").onclick=social(FacebookAuthProvider);
+// ---------- auth ----------
+$("#sw").onclick=()=>{reg=!reg;applyStatic()};
+$("#go").onclick=async()=>{
+  if(offl())return;$("#err").textContent="";const e=$("#em").value.trim(),p=$("#pw").value;
+  try{
+    if(reg){const n=$("#rn").value.trim()||e.split("@")[0];const c=await createUserWithEmailAndPassword(auth,e,p);await setDoc(doc(db,"users",c.user.uid),{name:n,photo:"",createdAt:serverTimestamp()})}
+    else await signInWithEmailAndPassword(auth,e,p);
+  }catch(x){$("#err").textContent=x.code||x.message}
+};
+async function social(gp){
+  if(offl())return;$("#err").textContent="";
+  try{await signInWithPopup(auth,gp)}
+  catch(x){
+    if(x.code==="auth/popup-blocked"||x.code==="auth/operation-not-supported-in-this-environment"){try{await signInWithRedirect(auth,gp)}catch(y){$("#err").textContent=y.code||y.message}}
+    else if(x.code==="auth/account-exists-with-different-credential")$("#err").textContent=T("ဒီ email နဲ့ တခြားနည်းနဲ့ အကောင့်ဖွင့်ထားပြီးသားပါ။ အရင်သုံးခဲ့တဲ့ နည်းနဲ့ ဝင်ပါ။","This email is already used with another sign-in method.");
+    else if(!["auth/popup-closed-by-user","auth/cancelled-popup-request"].includes(x.code))$("#err").textContent=x.code||x.message;
+  }
+}
+$("#gg").onclick=()=>social(new GoogleAuthProvider());
+$("#fbb").onclick=()=>{const p=new FacebookAuthProvider();p.addScope("email");social(p)};
+async function logout(){
+  if(navigator.onLine)updateDoc(doc(db,"users",me.uid),{lastSeen:Date.now()-151000}).catch(()=>{});
+  try{await signOut(auth)}catch(e){}
+  location.reload();
+}
 onAuthStateChanged(auth,u=>{
-  if(!u){$("#boot").hidden=1;$("#app").hidden=1;$("#auth").hidden=0;applyLang();return}
+  if(!u){$("#boot").hidden=true;$("#app").hidden=true;$("#auth").hidden=false;return}
   me=u;
   getDoc(doc(db,"users",u.uid)).then(d=>{if(!d.exists())return setDoc(doc(db,"users",u.uid),{name:u.displayName||(u.email||"user").split("@")[0],photo:u.photoURL||"",createdAt:serverTimestamp()})}).catch(()=>{});
-  $("#boot").hidden=1;$("#auth").hidden=1;$("#app").hidden=0;
-  if(!started){started=true;start()}applyLang()});
+  $("#boot").hidden=true;$("#auth").hidden=true;$("#app").hidden=false;
+  if(!started){started=true;start()}
+});
 
-// ---------- Friends ----------
-const fid=o=>[me.uid,o].sort().join("_");
-const accIds=()=>friends.filter(f=>f.status=="accepted").map(f=>f.users.find(x=>x!==me.uid));
-const fbtn=o=>{const f=friends.find(x=>x.users.includes(o));
-  if(!f)return `<button class="btn g sm" data-f="add" data-u="${o}">${I("users")}${t("add")}</button>`;
-  if(f.status=="accepted")return `<span class="m r">${I("check")}${t("isFr")}</span>`;
-  return f.from==me.uid?`<span class="m">${t("sent")}</span>`:`<button class="btn sm" data-f="ok" data-u="${o}">${t("accept")}</button>`};
-const fAct=(a,o)=>act(async()=>{
-  if(a=="add"){await setDoc(doc(db,"friends",fid(o)),{from:me.uid,to:o,users:[me.uid,o],status:"pending"});notify(o,"friend")}
-  if(a=="ok")await updateDoc(doc(db,"friends",fid(o)),{status:"accepted"})});
+// ---------- static texts ----------
+function applyStatic(){
+  document.documentElement.lang=lang;
+  $("#q").placeholder=T("🔍 ရှာမယ်...","🔍 Search...");
+  $("#rn").hidden=!reg;$("#rn").placeholder=T("နာမည်","Name");$("#em").placeholder="Email";$("#pw").placeholder=T("စကားဝှက် (၆ လုံးအထက်)","Password (min 6)");
+  $("#go").textContent=reg?T("အကောင့်ဖွင့်မယ်","Create account"):T("ဝင်မယ်","Login");
+  $("#sw").textContent=reg?T("အကောင့်ရှိပြီးသား - ဝင်မယ်","Have an account? Login"):T("အကောင့်အသစ်ဖွင့်မယ်","Create new account");
+  $("#orx").textContent=T("သို့မဟုတ်","or");
+  $("#loc").innerHTML=`${I("pin","width:16px;height:16px")} ${T("ငါ့နေရာ","My location")}`;
+  $("#mnu").innerHTML=`<button class="mi" data-v="me">${I("me")}<span>${T("ကျွန်ုပ်၏ Profile","My profile")}</span></button><button class="mi" data-v="set">${I("gear")}<span>${T("ဆက်တင်","Settings")}</span></button><a class="mi" href="/privacy.html">${I("lock")}<span>Privacy Policy</span></a><button class="mi rd" data-out>${I("out")}<span>${T("ထွက်မယ်","Logout")}</span></button>`;
+  $("#nav").innerHTML=`<button data-v="home">${I("home")}<span>${T("ပင်မ","Home")}</span></button><button data-v="map">${I("map")}<span>${T("မြေပုံ","Map")}</span></button><button class="fab" data-fab>${I("plus","width:28px;height:28px")}</button><button data-v="mkt">${I("bag")}<span>${T("ဈေးကွက်","Market")}</span></button><button data-v="me">${I("me")}<span>${T("ကျွန်ုပ်","Me")}</span></button>`;
+  navOn();
+}
+const navOn=()=>$$("#nav [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===cur&&(cur!=="me"||view===me?.uid)));
 
-// ---------- Data ----------
-const pm={pub:[],mine:[],fr:{}},frU={},pmap=s=>s.docs.map(d=>({id:d.id,...d.data()}));
-function mergeP(){const m=new Map();[...pm.pub,...pm.mine,...Object.values(pm.fr).flat()].forEach(p=>m.set(p.id,p));posts=[...m.values()].sort((a,b)=>tms(b)-tms(a)).slice(0,60);render()}
-function watchFr(){const a=accIds();
+// ---------- data ----------
+const pmap=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+function mergeP(){const m=new Map();[...pm.pub,...pm.mine,...Object.values(pm.fr).flat()].forEach(p=>m.set(p.id,p));posts=[...m.values()].sort((a,b)=>ts(b)-ts(a)).slice(0,60);R()}
+function watchPosts(){
+  const P=collection(db,"posts");
+  onSnapshot(query(P,where("visibility","==","public")),s=>{pm.pub=pmap(s);mergeP()},e=>console.error(e));
+  onSnapshot(query(P,where("uid","==",me.uid)),s=>{pm.mine=pmap(s);s.docs.forEach(d=>{if(!d.data().visibility&&navigator.onLine)updateDoc(d.ref,{visibility:"public"}).catch(()=>{})});mergeP()},e=>console.error(e));
+}
+function watchFr(){
+  const a=accIds();
   Object.keys(frU).forEach(i=>{if(!a.includes(i)){frU[i]();delete frU[i];delete pm.fr[i]}});
-  a.forEach(i=>{if(!frU[i])frU[i]=onSnapshot(query(collection(db,"posts"),where("uid","==",i),where("visibility","==","friends")),s=>{pm.fr[i]=pmap(s);mergeP()},e=>console.error(e))});mergeP()}
+  a.forEach(i=>{if(frU[i])return;frU[i]=onSnapshot(query(collection(db,"posts"),where("uid","==",i),where("visibility","==","friends")),s=>{pm.fr[i]=pmap(s);mergeP()},e=>console.error(e))});
+  mergeP();
+}
+const reads=()=>U(me.uid).reads||{};
+const unreadN=i=>(lastM[i]||[]).filter(m=>m.from!==me.uid&&m.t>(reads()[i]||0)).length;
+function watchDM(id){
+  if(dmW.has(id)||id===me.uid)return;dmW.add(id);
+  onSnapshot(query(collection(db,"dms",[me.uid,id].sort().join("_"),"messages"),orderBy("createdAt","desc"),limit(10)),s=>{lastM[id]=s.docs.map(d=>{const x=d.data();return{from:x.from,t:x.createdAt?.toMillis?.()||Date.now()}});R()},()=>{});
+}
+function markRead(){
+  if(!peer)return;
+  const last=Math.max(0,...dmMsgs.filter(m=>m.from!==me.uid).map(m=>m.createdAt?.toMillis?.()||0));
+  if(last>(reads()[peer]||0)){(U(me.uid).reads=reads())[peer]=last;if(navigator.onLine)updateDoc(doc(db,"users",me.uid),{[`reads.${peer}`]:last}).catch(()=>{});R()}
+}
 const beat=()=>me&&navigator.onLine&&updateDoc(doc(db,"users",me.uid),{lastSeen:Date.now()}).catch(()=>{});
 function start(){
-  const P=collection(db,"posts"),er=e=>console.error(e);
-  beat();setInterval(beat,90000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)beat()});
-  onSnapshot(query(collection(db,"friends"),where("users","array-contains",me.uid)),s=>{friends=s.docs.map(d=>d.data());watchFr()},er);
-  onSnapshot(query(collection(db,"notifs"),where("to","==",me.uid)),s=>{notifs=s.docs.map(d=>({id:d.id,...d.data()}));render()},er);
-  onSnapshot(collection(db,"users"),s=>{users={};s.forEach(d=>users[d.id]=d.data());render()});
-  onSnapshot(query(P,where("visibility","==","public")),s=>{pm.pub=pmap(s);mergeP()},er);
-  onSnapshot(query(P,where("uid","==",me.uid)),s=>{pm.mine=pmap(s);mergeP()},er);
-  onSnapshot(query(collection(db,"stories"),orderBy("createdAt","desc"),limit(60)),s=>{stories=pmap(s);render()},er);
-  onSnapshot(query(collection(db,"listings"),orderBy("createdAt","desc"),limit(60)),s=>{listings=pmap(s);render()},er);
+  beat();setInterval(beat,90000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)beat()});
+  setInterval(R,60000);
+  onSnapshot(query(collection(db,"friends"),where("users","array-contains",me.uid)),s=>{friends=s.docs.map(d=>d.data());syncFl();watchFr();R()},e=>console.error(e));
+  onSnapshot(query(collection(db,"notifs"),where("to","==",me.uid)),s=>{notifs=pmap(s);R()},e=>console.error(e));
+  onSnapshot(collection(db,"users"),s=>{users={};s.forEach(d=>users[d.id]=d.data());Object.keys(users).slice(0,40).forEach(watchDM);syncFl();R()});
+  onSnapshot(query(collection(db,"stories"),orderBy("createdAt","desc"),limit(60)),s=>{stories=pmap(s);R()},e=>console.error(e));
+  onSnapshot(query(collection(db,"market"),orderBy("createdAt","desc"),limit(60)),s=>{mkt=pmap(s);R()},e=>console.error(e));
+  watchPosts();
+  go("home");
 }
-const subbed=new Set();
-const subC=id=>{if(subbed.has(id))return;subbed.add(id);onSnapshot(query(collection(db,"posts",id,"comments"),orderBy("createdAt")),s=>{cm[id]=s.docs.map(d=>d.data());render()})};
 
-// ---------- Home ----------
-function postH(p){
-  const rs=p.reactions||{},v=Object.values(rs),mine=rs[me.uid],top=[...new Set(v)].slice(0,3).join(""),pv=p.visibility||"public";
-  const menu=p.uid==me.uid?`<div class="pw"><button class="ib" data-a="menu">${I("dots","fl")}</button><div class="pm" hidden>${["public","friends","private"].map(x=>`<button class="mi" data-a="vis" data-v="${x}">${I(VI[x])}<span class="sp">${t("v_"+x)}</span>${pv==x?I("check"):""}</button>`).join("")}<button class="mi rd" data-a="del">${I("trash")}${t("del")}</button></div></div>`:"";
-  const sh=p.shared?`<div class="shared"><div class="r"><img class="av" style="width:30px;height:30px" src="${esc(av(p.shared.uid))}"><b>${esc(U(p.shared.uid).name)}</b></div><div style="margin-top:6px;white-space:pre-wrap">${esc(p.shared.text)}</div>${p.shared.image?`<img class="media" style="border-radius:12px;margin-top:8px" src="${esc(p.shared.image)}">`:""}</div>`:"";
-  const cl=openC.has(p.id)?`<div style="padding-bottom:10px">${(cm[p.id]||[]).map(x=>`<div class="cmt"><img class="av" style="width:30px;height:30px" src="${esc(av(x.uid))}"><div><b>${esc(U(x.uid).name)}</b><br>${esc(x.text)}</div></div>`).join("")}<div class="cmt"><input data-ci="${p.id}" placeholder="${t("phCm")}"></div></div>`:"";
-  return `<div class="card" data-id="${p.id}"><div class="weave"></div><div class="r p"><span data-pf="${p.uid}" style="cursor:pointer">${avw(p.uid)}</span><div class="sp"><b data-pf="${p.uid}" style="cursor:pointer">${esc(U(p.uid).name)}</b><div class="m r" style="gap:5px">${tm(p)} · ${I(VI[pv])}</div></div>${menu}</div>
-  ${p.text?`<div class="pt">${esc(p.text)}</div>`:""}${p.shared?sh:(p.image?`<img class="media" loading="lazy" src="${esc(p.image)}">`:"")}
-  <div class="sum"><span>${v.length?`<span class="emo">${top}</span> ${v.length}`:""}</span><span>${p.commentCount?p.commentCount+" "+t("tAc"):""}</span></div>
-  <div class="acts"><div class="lw"><div class="pk">${RX.map(e=>`<span data-a="react" data-e="${e}">${e}</span>`).join("")}</div><button class="l${mine?" on":""}" data-a="like">${mine?`<span class="emo">${mine}</span>`:I("like")}${t("like")}</button></div><button class="cc" data-a="cm">${I("cmt")}</button><button class="sc2" data-a="share">${I("share")}${t("share")}</button></div>${cl}</div>`}
-const sts=s=>s.createdAt?.toMillis?.()||Date.now();
-function stH(){const now=Date.now(),g={};stories.filter(s=>now-sts(s)<864e5).forEach(s=>(g[s.uid]=g[s.uid]||[]).push(s));
-  Object.values(g).forEach(a=>a.sort((x,y)=>sts(x)-sts(y)));sg=g;
-  const ids=Object.keys(g).sort((a,b)=>a==me.uid?-1:b==me.uid?1:sts(g[b].at(-1))-sts(g[a].at(-1)));
-  return `<div class="stories"><div class="sc cr" data-st="new">${I("plus")}<span>${t("addSt")}</span></div>`+ids.map(i=>{const l=g[i].at(-1);
-    return `<div class="sc" data-st="${i}" style="${l.image?"":"background:"+esc(l.bg||BG[0])}">${l.image?`<img class="bgi" src="${esc(l.image)}">`:`<div class="stx">${esc(l.text)}</div>`}<img class="ring" src="${esc(av(i))}"><span>${esc(i==me.uid?t("st"):U(i).name)}</span></div>`}).join("")+`</div>`}
-function rHome(){$("#main").innerHTML=stH()+`<div class="card p r">${avw(me.uid)}<button class="fake" data-new>${t("mind")}</button><button class="ib" data-new style="color:#31c552">${I("cam")}</button></div>`+(posts.map(postH).join("")||`<div class="m p">${t("noPost")}</div>`)}
-
-// ---------- Map (satellite) ----------
-const mi=(e,o)=>L.divIcon({className:"",iconSize:[0,0],html:`<div class="pin${o?" on":""}"><i></i><span>${lang=="my"?TW.find(z=>z[0]==e)[1]:e}</span></div>`});
-function initMap(){if(mapo)return;
-  mapo=L.map("map").fitBounds([[23.9,95.9],[28.5,98.8]]);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Tiles © Esri"}).addTo(mapo);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:17}).addTo(mapo);
-  TW.forEach(z=>{mk[z[0]]=L.marker([z[2],z[3]],{icon:mi(z[0],0)}).addTo(mapo).on("click",()=>{sel=z[0];mapo.flyTo([z[2],z[3]],10);rMapList()})})}
-function rMapList(){Object.entries(mk).forEach(([e,m])=>m.setIcon(mi(e,e==sel)));
-  let d=`<div class="m p">${t("tapTown")}</div>`;
-  if(sel){const tw=TW.find(z=>z[0]==sel),ps=Object.entries(users).filter(([i,u])=>u.town==sel&&(i==me.uid||u.findMe!==false));
-    d=`<div class="card"><div class="p r"><span style="color:var(--gold)">${I("pin")}</span><b class="sp">${lang=="my"?tw[1]:tw[0]}</b><span class="m">${ps.length} ${t("people")}</span></div>${ps.map(([i,u])=>`<div class="r p" style="border-top:1px solid var(--bd)"><span data-pf="${i}" class="r sp" style="cursor:pointer">${avw(i,40)}<b>${esc(u.name)}</b></span>${i==me.uid?"":fbtn(i)}</div>`).join("")}</div>`}
-  $("#mlist").innerHTML=d}
-
-// ---------- Alerts / Profile / Settings / Market / Chat ----------
-function rAlerts(){
-  const ic={react:["like","var(--blue)"],comment:["cmt","#31c552"],share:["share","var(--gold)"],friend:["users","var(--red)"]};
-  const l=[...notifs].sort((a,b)=>tms(b)-tms(a)).slice(0,40);
-  $("#main").innerHTML=`<h2 style="margin:4px 0 14px">${t("alertsT")}</h2>`+(l.map(n=>{const [i,c]=ic[n.type]||ic.react;
-    return `<div class="nt${fresh.has(n.id)?" fr":""}"><span style="color:${c}">${I(i)}</span><div class="sp"><b>${esc(U(n.from).name)}</b> ${t("n"+n.type)}<div class="m">${tm(n)}</div></div>${n.type=="friend"?fbtn(n.from):""}</div>`}).join("")||`<div class="m p">${t("noNotif")}</div>`)}
-function rMe(){const i=pu||me.uid,u=U(i),own=i==me.uid,tw=TW.find(z=>z[0]==u.town);
-  $("#main").innerHTML=`<div class="card"><div class="cover"></div><div class="pc">${`<span class="aw"><img class="big" src="${esc(av(i))}">${on(i)?'<i class="dot" style="width:18px;height:18px;right:6px;bottom:6px"></i>':""}</span>`}<h2 style="margin:6px 0 2px">${esc(u.name)}</h2>${u.bio?`<div class="bio">${esc(u.bio)}</div>`:""}<div class="m r" style="justify-content:center">${tw?I("pin")+(lang=="my"?tw[1]:tw[0]):""}</div><div class="r" style="justify-content:center;margin-top:12px">${own?`<button class="btn g sm" data-edit>${I("gear")}${t("edit")}</button>`:`${fbtn(i)}<button class="btn gr sm" data-dm="${i}">${I("cmt")}${t("msg")}</button>`}</div></div></div>`+(posts.filter(p=>p.uid==i).map(postH).join("")||`<div class="m p">${t("noPost")}</div>`)}
-function rSet(){const u=U(me.uid),th=ls("th")||"dark",tg=(k,l)=>`<div class="row"><span>${l}</span><label class="tg"><input type="checkbox" data-set="${k}" ${u[k]!==false?"checked":""}><i></i></label></div>`;
-  $("#main").innerHTML=`<h2 style="margin:4px 0 10px">${t("setT")}</h2>
-  <div class="h">${t("themeT")}</div><div class="seg">${[["light","sun","tLight"],["dark","moon","tDark"],["auto","auto","tAuto"]].map(([k,i,l])=>`<button data-th="${k}" class="${th==k?"on":""}">${I(i)}${t(l)}</button>`).join("")}</div>
-  <div class="h">${t("langT")}</div><button class="row" id="langrow"><span class="r">${I("globe")}${t("langT")}</span><span style="color:var(--gold)">${t("langV")} ›</span></button>
-  <div class="h">${t("notifT")}</div>${tg("nAl",t("nAl"))}
-  <div class="h">${t("privT")}</div>${tg("findMe",t("findMe"))}${tg("showOn",t("showOn"))}
-  <div class="row"><span>${t("defVis")}</span><select data-set="defVis" style="width:auto;margin:0">${VO(u.defVis||"public")}</select></div>
-  <a class="row" href="/privacy.html">${t("policy")}<span>›</span></a>
-  <button class="row" data-out style="color:#ff6b73;margin-top:22px">${t("logout")}${I("out")}</button>`}
-function rMkt(){$("#main").innerHTML=`<div class="r" style="margin:4px 0 12px"><h2 class="sp" style="margin:0">${t("tMkt")}</h2><button class="btn gr sm" data-sell>${I("plus")}${t("sellBtn")}</button></div><div class="mg">${listings.map(l=>`<div class="mc" data-l="${l.id}">${l.image?`<img class="im" src="${esc(l.image)}">`:`<div class="im"></div>`}<div class="p"><b>${esc(l.title)}</b><div class="pr">${Number(l.price||0).toLocaleString()} ${t("ks")}</div><div class="m">${esc(U(l.uid).name)}</div></div></div>`).join("")||`<div class="m p">${t("mktEmpty")}</div>`}</div>`}
-const cid=o=>[me.uid,o].sort().join("_");
-function openChat(o){peer=o;msgs=[];unM&&unM();unM=onSnapshot(query(collection(db,"dms",cid(o),"messages"),orderBy("createdAt")),s=>{msgs=s.docs.map(d=>d.data());if(view=="chat")rChat()});view="chat";closeSh();render();scrollTo(0,0)}
-function sendM(){const v=$("#ci").value.trim();if(!v)return;$("#ci").value="";act(()=>addDoc(collection(db,"dms",cid(peer),"messages"),{from:me.uid,text:v,createdAt:serverTimestamp()}))}
-function rChat(){
-  if(!peer){unM&&unM();unM=null;
-    const l=Object.keys(users).filter(i=>i!=me.uid).sort((a,b)=>on(b)-on(a));
-    $("#main").innerHTML=`<h2 style="margin:4px 0 14px">${t("chatT")}</h2>`+l.map(i=>`<div class="card r p" data-dm="${i}" style="cursor:pointer">${avw(i,48)}<div class="sp"><b>${esc(U(i).name)}</b><div class="m" style="color:${on(i)?"#31c552":"var(--mut)"}">${on(i)?"● "+t("active"):""}</div></div></div>`).join("");return}
-  if(!$("#msgs")){$("#main").innerHTML=`<div class="card"><div class="r p" style="border-bottom:1px solid var(--bd)"><button class="ib" data-v="chat">${I("back")}</button>${avw(peer,40)}<div class="sp"><b>${esc(U(peer).name)}</b><div class="m" id="pst"></div></div></div><div class="chat" id="msgs"></div><div class="emp" id="emp" hidden>${EM.map(e=>`<span data-e2="${e}">${e}</span>`).join("")}</div><div class="r p"><button class="ib" data-emt>${I("smile")}</button><input id="ci" placeholder="${t("typeMsg")}" style="margin:0"><button class="btn gr sm" id="cs">${I("send")}</button></div></div>`;
-    $("#ci").onkeydown=e=>{if(e.key=="Enter")sendM()};$("#cs").onclick=sendM}
-  $("#pst").innerHTML=on(peer)?`<span style="color:#31c552">● ${t("active")}</span>`:"";
-  $("#msgs").innerHTML=msgs.map(m=>`<div class="msg${m.from==me.uid?" me":""}">${esc(m.text)}</div>`).join("");$("#msgs").scrollTop=1e9}
-
-function render(){if(!me)return;
-  const un=notifs.filter(n=>!n.read).length,al=U(me.uid).nAl!==false;
-  $("#ab").hidden=!un||!al;$("#ab").textContent=un>9?"9+":un;
-  $$("#nav [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v==view&&!(view=="me"&&pu)));
-  const m=view=="map";$("#s-map").hidden=!m;$("#main").hidden=m;
-  if(m){initMap();rMapList();setTimeout(()=>mapo.invalidateSize(),60);return}
-  keep(()=>({home:rHome,alerts:rAlerts,me:rMe,set:rSet,mkt:rMkt,chat:rChat})[view]())}
-function go(v,p){view=v;pu=p||null;$("#mnu").hidden=true;if(v=="chat"&&!p)peer=null;
-  if(v=="alerts"){const un=notifs.filter(n=>!n.read);fresh=new Set(un.map(n=>n.id));un.forEach(n=>updateDoc(doc(db,"notifs",n.id),{read:true}).catch(()=>{}))}
-  render();scrollTo(0,0)}
-
-// ---------- Sheets / Composer / Stories ----------
-const sheet=h=>{$("#shc").innerHTML=h;$("#sh").hidden=false},closeSh=()=>{$("#sh").hidden=true;$("#shc").innerHTML=""};
-function openCo(){file=null;const u=U(me.uid);$("#co").hidden=false;
-  $("#co").innerHTML=`<div class="coh"><button class="ib" data-cx>${I("x")}</button><b class="sp" style="text-align:center">${t("newPost")}</b><button class="btn sm" id="pg">${t("post")}</button></div><div class="p r">${avw(me.uid,46)}<div><b>${esc(u.name)}</b><br><select id="cv" class="vsel">${VO(u.defVis||"public")}</select></div></div><textarea id="txt" placeholder="${t("mind")}"></textarea><div id="prev" class="p"></div><div class="cof"><label class="chip">${I("cam")}<span style="color:#31c552">${t("photo")}</span><input id="pf" type="file" accept="image/*" hidden></label></div>`;
-  $("#pf").onchange=e=>{file=e.target.files[0];$("#prev").innerHTML=file?`<img class="media" style="border-radius:16px" src="${URL.createObjectURL(file)}">`:""};
-  $("#pg").onclick=async()=>{const text=$("#txt").value.trim();if(!text&&!file)return;$("#pg").disabled=true;
-    await act(async()=>{await addDoc(collection(db,"posts"),{uid:me.uid,text,image:file?await shrink(file,900):"",visibility:$("#cv").value,reactions:{},commentCount:0,createdAt:serverTimestamp()});$("#co").hidden=true});
-    if($("#pg"))$("#pg").disabled=false};setTimeout(()=>$("#txt").focus(),60)}
-function newSt(){sbg=0;sf=null;
-  sheet(`<b>${t("addSt")}</b><div id="spv" class="spv" style="background:${BG[0]};margin-top:10px"><textarea id="stx" placeholder="${t("stPh")}"></textarea></div><div class="r" style="margin:10px 0">${BG.map((b,i)=>`<button class="cdot" data-sb="${i}" style="background:${b}"></button>`).join("")}<label class="btn s sm" style="margin-left:auto">${I("cam")}<input id="sf" type="file" accept="image/*" hidden></label></div><div class="r"><button class="btn s sp" data-x>${t("cancel")}</button><button class="btn gr sp" id="sgo">${t("share2")}</button></div>`);
-  $("#sf").onchange=e=>{sf=e.target.files[0];$("#spv").style.background=sf?`#000 url(${URL.createObjectURL(sf)}) center/cover`:BG[sbg]};
-  $("#sgo").onclick=()=>{const text=$("#stx").value.trim();if(!text&&!sf)return;$("#sgo").disabled=true;
-    act(async()=>{await addDoc(collection(db,"stories"),{uid:me.uid,text,image:sf?await shrink(sf,720,.7):"",bg:sf?"":BG[sbg],createdAt:serverTimestamp()});closeSh()})}}
-function showSv(){clearTimeout(svT);const a=sg[sv.u]||[],s=a[sv.i];if(!s){$("#sv").hidden=true;return}
-  $("#sv").hidden=false;
-  $("#sv").innerHTML=`<div class="svb">${a.map((_,k)=>`<i class="${k<sv.i?"f":k==sv.i?"a":""}"></i>`).join("")}</div><div class="svc" style="background:${s.image?"#000":esc(s.bg||BG[0])}">${s.image?`<img src="${esc(s.image)}">`:""}${s.text?`<div class="svt${s.image?" cap":""}">${esc(s.text)}</div>`:""}</div><div class="svz" data-sz="-1" style="left:0;width:35%"></div><div class="svz" data-sz="1" style="right:0;width:65%"></div><div class="svh"><img class="av" style="width:38px;height:38px" src="${esc(av(sv.u))}"><b class="sp">${esc(U(sv.u).name)}</b>${sv.u==me.uid?`<button class="ib" data-sd>${I("trash")}</button>`:""}<button class="ib" data-sx>${I("x")}</button></div>`;
-  svT=setTimeout(()=>{sv.i++;showSv()},5000)}
-function editP(){const u=U(me.uid);
-  sheet(`<b>${t("edit")}</b><label class="btn s w">${I("cam")}${t("chgAv")}<input id="ef" type="file" accept="image/*" hidden></label><input id="en" value="${esc(u.name)}"><textarea id="eb" rows="3" placeholder="${t("bio")}">${esc(u.bio||"")}</textarea><select id="et"><option value="">${t("town")}</option>${TW.map(z=>`<option value="${z[0]}" ${u.town==z[0]?"selected":""}>${lang=="my"?z[1]:z[0]}</option>`).join("")}</select><div class="r" style="margin-top:8px"><button class="btn g sp" id="es">${t("save")}</button><button class="btn s sp" data-x>${t("cancel")}</button></div>`);
-  $("#ef").onchange=e=>act(async()=>{await updateDoc(doc(db,"users",me.uid),{photo:await shrink(e.target.files[0],300)})});
-  $("#es").onclick=()=>act(async()=>{await updateDoc(doc(db,"users",me.uid),{name:$("#en").value.trim()||u.name,bio:$("#eb").value.trim(),town:$("#et").value});closeSh()})}
-function sell(){file=null;
-  sheet(`<b>${t("sellT")}</b><input id="lt" placeholder="${t("pTitle")}"><input id="lp" type="number" inputmode="numeric" placeholder="${t("pPrice")}"><div id="prev"></div><div class="r" style="margin-top:8px"><label class="btn s">${I("cam")}<input id="pf" type="file" accept="image/*" hidden></label><span class="sp"></span><button class="btn s" data-x>${t("cancel")}</button><button class="btn gr" id="lgo">${t("post")}</button></div>`);
-  $("#pf").onchange=e=>{file=e.target.files[0];$("#prev").innerHTML=file?`<img class="media" style="border-radius:14px;margin-top:8px" src="${URL.createObjectURL(file)}">`:""};
-  $("#lgo").onclick=()=>{const ti=$("#lt").value.trim();if(!ti)return;$("#lgo").disabled=true;act(async()=>{await addDoc(collection(db,"listings"),{uid:me.uid,title:ti,price:+$("#lp").value||0,image:file?await shrink(file,700,.7):"",createdAt:serverTimestamp()});closeSh()})}}
-
-// ---------- Events ----------
-document.addEventListener("click",e=>{
-  const g=s=>e.target.closest(s);let x;
-  if(!g(".pw"))$$(".pm").forEach(m=>m.hidden=true);
-  if(!g("#mnu,#mb"))$("#mnu").hidden=true;
-  if(!g(".lw"))$$(".pk.show").forEach(z=>z.classList.remove("show"));
-  if(g("#mb")){$("#mnu").hidden=!$("#mnu").hidden;return}
-  if(g("[data-x]")||e.target.id=="sh"){closeSh();return}
-  if(g("[data-cx]")){$("#co").hidden=true;return}
-  if(g("[data-out]")){act(async()=>{await updateDoc(doc(db,"users",me.uid),{lastSeen:0}).catch(()=>{});await signOut(auth);location.reload()});return}
-  if(g("#langrow")){setLang();return}
-  if(g("[data-new]")){go("home");openCo();return}
-  if(g("[data-edit]")){editP();return}
-  if(g("[data-sell]")){sell();return}
-  if(g("[data-emt]")){$("#emp").hidden=!$("#emp").hidden;return}
-  if(x=g("[data-e2]")){$("#ci").value+=x.dataset.e2;$("#ci").focus();return}
-  if(x=g("[data-v]")){go(x.dataset.v);return}
-  if(x=g("[data-pf]")){go("me",x.dataset.pf);return}
-  if(x=g("[data-dm]")){openChat(x.dataset.dm);return}
-  if(x=g("[data-tw]")){return}
-  if(x=g("[data-f]")){fAct(x.dataset.f,x.dataset.u);return}
-  if(x=g("[data-th]")){ls("th",x.dataset.th);applyTh();render();return}
-  if(x=g("[data-sb]")){sbg=+x.dataset.sb;sf=null;$("#spv").style.background=BG[sbg];return}
-  if(x=g("[data-st]")){if(x.dataset.st=="new")newSt();else{sv={u:x.dataset.st,i:0};showSv()}return}
-  if(x=g("[data-sz]")){sv.i=Math.max(0,sv.i+(+x.dataset.sz));showSv();return}
-  if(g("[data-sx]")){clearTimeout(svT);$("#sv").hidden=true;return}
-  if(g("[data-sd]")){const s=(sg[sv.u]||[])[sv.i];if(s&&confirm(t("delAsk"))){clearTimeout(svT);$("#sv").hidden=true;act(()=>deleteDoc(doc(db,"stories",s.id)))}return}
-  if(x=g("[data-l]")){const l=listings.find(z=>z.id==x.dataset.l);if(!l)return;
-    sheet(`${l.image?`<img class="media" style="border-radius:18px" src="${esc(l.image)}">`:""}<h3 style="margin:12px 0 2px">${esc(l.title)}</h3><div class="pr" style="font-size:20px">${Number(l.price||0).toLocaleString()} ${t("ks")}</div><div class="r" style="margin:10px 0"><span data-pf="${l.uid}" class="r sp" style="cursor:pointer">${avw(l.uid,40)}<b>${esc(U(l.uid).name)}</b></span></div>${l.uid==me.uid?`<button class="btn w" data-ld="${l.id}">${I("trash")}${t("del")}</button>`:`<button class="btn gr w" data-dm="${l.uid}">${I("cmt")}${t("msg")}</button>`}`);return}
-  if(x=g("[data-ld]")){if(confirm(t("delAsk")))act(async()=>{await deleteDoc(doc(db,"listings",x.dataset.ld));closeSh()});return}
-  const a=g("[data-a]");if(!a)return;
-  const card=a.closest("[data-id]"),id=card?.dataset.id,p=posts.find(z=>z.id==id);if(!p)return;const k=a.dataset.a;
-  if(k=="menu"){const m=card.querySelector(".pm"),h=m.hidden;$$(".pm").forEach(z=>z.hidden=true);m.hidden=!h}
-  if(k=="like"||k=="react"){const mine=p.reactions?.[me.uid],val=k=="react"?(a.dataset.e==mine?null:a.dataset.e):(mine?null:"👍");
-    act(async()=>{await updateDoc(doc(db,"posts",id),{[`reactions.${me.uid}`]:val===null?deleteField():val});if(val)notify(p.uid,"react",{postId:id})})}
-  if(k=="cm"){if(openC.has(id))openC.delete(id);else{openC.add(id);subC(id)}render()}
-  if(k=="vis")act(()=>updateDoc(doc(db,"posts",id),{visibility:a.dataset.v}));
-  if(k=="del"&&confirm(t("delAsk")))act(()=>deleteDoc(doc(db,"posts",id)));
-  if(k=="share"){if((p.visibility||"public")!="public"){alert(t("noShare"));return}
-    const note=prompt(t("shareAsk"));if(note===null)return;const s=p.shared||p;
-    act(()=>addDoc(collection(db,"posts"),{uid:me.uid,text:note,image:"",visibility:"public",reactions:{},commentCount:0,createdAt:serverTimestamp(),shared:{uid:s.uid,text:s.text||"",image:s.image||""}}).then(()=>notify(s.uid,"share",{postId:id})))}
+// ---------- friends ----------
+const fid=o=>[me.uid,o].sort().join("_");
+const accIds=()=>friends.filter(f=>f.status==="accepted").map(f=>f.users.find(x=>x!==me.uid));
+const mutual=i=>{const a=accIds();return(U(i).fl||[]).filter(x=>a.includes(x)).length};
+function syncFl(){
+  if(!me||!users[me.uid]||!navigator.onLine)return;
+  const a=accIds(),x=[...a].sort().join(","),y=[...(U(me.uid).fl||[])].sort().join(",");
+  if(x!==y)updateDoc(doc(db,"users",me.uid),{fl:a}).catch(()=>{});
+}
+const fbtn=o=>{
+  const f=friends.find(x=>x.users.includes(o));
+  if(!f)return `<button class="btn sm gr" data-f="add" data-u="${o}">${T("➕ သူငယ်ချင်းထည့်","➕ Add")}</button>`;
+  if(f.status==="accepted")return `<button class="btn sm s" data-f="rm" data-u="${o}">${T("✓ သူငယ်ချင်း","✓ Friends")}</button>`;
+  if(f.from===me.uid)return `<button class="btn sm s" data-f="rm" data-u="${o}">${T("ပယ်ဖျက်မယ်","Cancel")}</button>`;
+  return `<button class="btn sm gr" data-f="ok" data-u="${o}">${T("လက်ခံမယ်","Confirm")}</button><button class="btn sm s" data-f="rm" data-u="${o}">${T("ဖျက်မယ်","Delete")}</button>`;
+};
+const friendAct=(a,o)=>act(async()=>{
+  if(a==="add"){await setDoc(doc(db,"friends",fid(o)),{from:me.uid,to:o,users:[me.uid,o],status:"pending"});notify(o,"friend")}
+  if(a==="ok")await updateDoc(doc(db,"friends",fid(o)),{status:"accepted"});
+  if(a==="rm"&&confirm(T("သေချာလား?","Are you sure?")))await deleteDoc(doc(db,"friends",fid(o)));
 });
-let lp;document.addEventListener("touchstart",e=>{const b=e.target.closest('[data-a="like"]');if(!b)return;lp=setTimeout(()=>b.parentElement.querySelector(".pk").classList.add("show"),350)},{passive:true});
+const seen=i=>on(i)?`<span style="color:#31c552">${T("● App သုံးနေသည်","● Active now")}</span>`:(U(i).lastSeen?T(`Offline · ${ago(U(i).lastSeen)} သုံးသွားသည်`,`Offline · active ${ago(U(i).lastSeen)}`):T("App မသုံးသေးပါ","Hasn't used the app yet"));
+const person=i=>`<div class="r p" data-pf="${i}" style="cursor:pointer">${avw(i)}<div class="sp"><b>${esc(U(i).name)}</b><div class="m">${i!==me.uid&&mutual(i)?T(`မိတ်ဆွေတူ ${mutual(i)} ယောက် · `,`${mutual(i)} mutual · `):""}${seen(i)}</div></div>${i===me.uid?"":fbtn(i)+`<button class="ib" data-dm="${i}">${I("cmt","width:20px;height:20px")}</button>`}</div>`;
+
+// ---------- cards ----------
+function rbar(x){
+  const rs=x.reactions||{},vals=Object.values(rs),mine=rs[me.uid],top=[...new Set(vals)].slice(0,3).join("");
+  return `<div class="sum"><span>${vals.length?`<span class="emo">${top}</span> ${vals.length}`:""}</span><span>${x.commentCount?T(`${x.commentCount} မှတ်ချက်`,`${x.commentCount} comments`):""}</span></div>
+  <div class="acts"><div class="lw"><div class="pk">${EMO.map(e=>`<span data-a="react" data-e="${e}">${e}</span>`).join("")}</div><button class="l ${mine?"on":""}" data-a="like">${mine?`<span class="emo">${mine}</span>`:I("like")}<span>Like</span></button></div><button class="cc" data-a="cm">${I("cmt")}<span>${T("မှတ်ချက်","Comment")}</span></button><button class="sc2" data-a="share">${I("share")}<span>${T("မျှဝေမယ်","Share")}</span></button></div>`;
+}
+const cblock=(k,id)=>openC.has(k+id)?`<div style="padding-bottom:10px">${(comments[k+id]||[]).map(c=>`<div class="cmt"><img class="av" style="width:32px;height:32px" src="${esc(av(c.uid))}"><div><b>${esc(U(c.uid).name)}</b><br>${esc(c.text)}</div></div>`).join("")}<div class="cmt"><input data-ci="${k}|${id}" placeholder="${T("မှတ်ချက်ရေးပါ...(Enter)","Write a comment...(Enter)")}" style="margin:0;border-radius:20px"></div></div>`:"";
+const ownMenu=(items)=>`<span class="pw"><button class="ib" data-a="menu">${I("dots")}</button><div class="pm" hidden>${items}</div></span>`;
+const mEdit=`<button class="mi" data-a="edit">${I("edit")}<span>${T("ပြင်မယ်","Edit")}</span></button>`;
+const mDel=`<button class="mi rd" data-a="del">${I("trash")}<span>${T("ဖျက်မယ်","Delete")}</span></button>`;
+function postCard(p){
+  const pv=p.visibility||"public",vi=VIS.find(v=>v[0]===pv)[1],own=p.uid===me.uid;
+  const sh=p.shared?`<div class="shared"><div class="r"><img class="av" style="width:30px;height:30px" src="${esc(av(p.shared.uid))}"><b>${esc(U(p.shared.uid).name)}</b></div><div style="margin:6px 0;white-space:pre-wrap">${esc(p.shared.text)}</div>${p.shared.image?`<img class="media" data-lb src="${esc(p.shared.image)}">`:""}</div>`:"";
+  const menu=own?ownMenu(mEdit+VIS.map(([v,ic])=>`<button class="mi" data-a="vis" data-v="${v}">${I(ic)}<span>${pv===v?"✓ ":""}${vlab(v)}</span></button>`).join("")+mDel):"";
+  return `<div class="card" data-k="posts" data-id="${p.id}"><div class="r p"><span data-pf="${p.uid}" style="cursor:pointer">${avw(p.uid)}</span><div class="sp"><b data-pf="${p.uid}" style="cursor:pointer">${esc(U(p.uid).name)}</b>${p.shared?` <span class="m">${T("မျှဝေသည်","shared")}</span>`:""}<div class="m">${when(p.createdAt)} · ${I(vi)}${p.edited?" · "+T("ပြင်ပြီး","edited"):""}</div></div>${menu}</div>${p.text?`<div class="pt">${esc(p.text)}</div>`:""}${p.shared?sh:(p.image?`<img class="media" data-lb src="${esc(p.image)}" loading="lazy">`:"")}${rbar(p)}${cblock("posts",p.id)}</div>`;
+}
+function mBody(x){
+  const sell=x.type!=="buy";
+  const loc=x.location?(x.lat!=null?`<a class="cd" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${x.lat},${x.lng}">📍 ${esc(x.location)}</a>`:`<span class="cd">📍 ${esc(x.location)}</span>`):(x.lat!=null?`<a class="cd" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${x.lat},${x.lng}">📍 GPS</a>`:"");
+  const del=x.delivery?`<span class="cd">🚚 ${sell?T("Delivery ပို့ပေးပါတယ်","Delivery available"):T("Delivery ပို့ပေးပါ","Delivery please")}</span>`:"";
+  return `${x.image?`<img class="media" data-lb src="${esc(x.image)}" loading="lazy">`:""}<div class="bw"><span class="badge ${sell?"sell":"buy"}">${sell?T("ရောင်းမယ်","SELL"):T("ဝယ်မယ်","BUY")}</span></div>${x.title?`<div class="mt">${esc(x.title)}</div>`:""}${x.price?`<div class="pr">${esc(x.price)}</div>`:""}${x.text?`<div class="pt" style="padding-top:6px">${esc(x.text)}</div>`:""}${loc||del?`<div class="chips">${loc}${del}</div>`:""}`;
+}
+function mCard(m){
+  const own=m.uid===me.uid;
+  const body=m.shared?`${m.text?`<div class="pt">${esc(m.text)}</div>`:""}<div class="shared"><div class="r"><img class="av" style="width:30px;height:30px" src="${esc(av(m.shared.uid))}"><b>${esc(U(m.shared.uid).name)}</b></div>${mBody(m.shared)}</div>`:mBody(m);
+  const menu=own?ownMenu((m.shared?"":mEdit)+mDel):"";
+  return `<div class="card" data-k="market" data-id="${m.id}"><div class="r p"><span data-pf="${m.uid}" style="cursor:pointer">${avw(m.uid)}</span><div class="sp"><b data-pf="${m.uid}" style="cursor:pointer">${esc(U(m.uid).name)}</b>${m.shared?` <span class="m">${T("မျှဝေသည်","shared")}</span>`:""}<div class="m">${when(m.createdAt)}${m.edited?" · "+T("ပြင်ပြီး","edited"):""}</div></div>${menu}</div>${body}${rbar(m)}${cblock("market",m.id)}</div>`;
+}
+
+// ---------- views ----------
+function calcStories(){const now=Date.now(),g={};stories.filter(s=>now-ts(s)<864e5).forEach(s=>(g[s.uid]=g[s.uid]||[]).push(s));Object.values(g).forEach(a=>a.sort((x,y)=>ts(x)-ts(y)));sg=g}
+function storiesHTML(){
+  const ids=Object.keys(sg).sort((a,b)=>a===me.uid?-1:b===me.uid?1:ts(sg[b][sg[b].length-1])-ts(sg[a][sg[a].length-1]));
+  return `<div class="sc cr" data-s="new">${I("plus","width:30px;height:30px")}<span style="color:var(--ink)">${T("My Day တင်မယ်","Add story")}</span></div>`+ids.map(i=>`<div class="sc" data-s="${i}"><img class="ring" src="${esc(av(i))}"><span>${esc(i===me.uid?T("သင့် My Day","Your day"):U(i).name)}</span></div>`).join("");
+}
+function rHome(){
+  calcStories();
+  let h="";
+  const cat=CATS.find(c=>c[0]===topic);
+  if(cat)h+=`<div class="card r p"><b class="sp">${cat[1]} ${T(cat[2],cat[3])}</b><button class="btn sm s" data-tp="home">${I("x","width:16px;height:16px")}</button></div>`;
+  else if(!q)h+=`<div class="stories">${storiesHTML()}</div>`;
+  h+=`<div class="card p"><div class="r"><img class="av" src="${esc(av(me.uid))}"><button class="fake" data-compose>${T("ဘာတွေ စဉ်းစားနေလဲ?","What's on your mind?")}</button><button class="ib" data-compose="photo" style="color:#2fd081">${I("img")}</button></div></div>`;
+  if(q){const f=Object.keys(users).filter(i=>i!==me.uid&&(U(i).name||"").toLowerCase().includes(q)).slice(0,6);if(f.length)h+=`<div class="h" style="margin-top:0">${T("လူများ","People")}</div><div class="card">${f.map(person).join("")}</div>`}
+  const list=posts.filter(p=>q?((p.text||"")+U(p.uid).name).toLowerCase().includes(q):catOf(p)===(topic||"home"));
+  return h+(list.map(postCard).join("")||`<div class="card p m">${T("ပို့စ်မရှိသေးပါ။","No posts yet.")}</div>`);
+}
+function rMkt(){
+  const ty=m=>(m.shared||m).type||"sell";
+  const seg=[["all",T("အားလုံး","All"),""],["sell",T("ရောင်းမယ်","Sell"),"sell"],["buy",T("ဝယ်မယ်","Buy"),"buy"]];
+  const list=mkt.filter(m=>(mseg==="all"||ty(m)===mseg)&&(!q||((m.title||"")+(m.text||"")+(m.shared?.title||"")+U(m.uid).name).toLowerCase().includes(q)));
+  return `<div class="seg">${seg.map(([k,n,c])=>`<button class="${c} ${mseg===k?"on":""}" data-seg="${k}">${n}</button>`).join("")}</div><button class="btn w" data-mnew style="margin:12px 0">${I("plus","width:18px;height:18px")} ${T("ရောင်း/ဝယ်ဖို့ တင်မယ်","Post to market")}</button>${list.map(mCard).join("")||`<div class="card p m">${T("မရှိသေးပါ","Nothing yet")}</div>`}`;
+}
+const ntxt=n=>{const u=`<b>${esc(U(n.from).name)}</b>`,e=esc(n.emoji||"👍");
+  return n.type==="react"?`${e} ${u} ${T("က သင့်ပို့စ်ကို Reaction ပေးသည်","reacted to your post")}`
+  :n.type==="sreact"?`${e} ${u} ${T("က သင့် My Day ကို Reaction ပေးသည်","reacted to your My Day")}`
+  :n.type==="comment"?`💬 ${u} ${T("က သင့်ပို့စ်မှာ Comment ရေးသည်","commented on your post")}`
+  :n.type==="share"?`↗️ ${u} ${T("က သင့်ပို့စ်ကို Share လုပ်သည်","shared your post")}`
+  :`👥 ${u} ${T("က သူငယ်ချင်းဖြစ်ဖို့ တောင်းဆိုသည်","sent you a friend request")}`};
+function rAlerts(){
+  const rqs=friends.filter(f=>f.status==="pending"&&f.to===me.uid);
+  const sorted=[...notifs].sort((a,b)=>ts(b)-ts(a)).slice(0,40);
+  let h="";
+  if(rqs.length)h+=`<div class="h" style="margin-top:0">${T("သူငယ်ချင်း တောင်းဆိုမှုများ","Friend requests")}</div><div class="card">${rqs.map(f=>person(f.from)).join("")}</div>`;
+  h+=`<div class="h"${rqs.length?"":' style="margin-top:0"'}>${T("အသိပေးချက်များ","Notifications")}</div>`+(sorted.map(x=>`<div class="nt ${fresh.has(x.id)?"fr":""}" data-n="${x.id}" data-t="${x.type}" data-u="${x.from}" data-p="${x.postId||""}" data-col="${x.col||"posts"}">${avw(x.from)}<div class="sp">${ntxt(x)}<div class="m">${when(x.createdAt)}</div></div></div>`).join("")||`<div class="card p m">${T("အသိပေးချက် မရှိသေးပါ","No notifications yet")}</div>`);
+  const sug=Object.keys(users).filter(i=>i!==me.uid&&!friends.some(f=>f.users.includes(i)&&(f.status==="accepted"||f.to===me.uid))).slice(0,20);
+  return h+`<div class="h">${T("သိကောင်းနိုင်သူများ","People you may know")}</div><div class="card">${sug.map(person).join("")||`<div class="p m">${T("မတွေ့ပါ","Nothing found")}</div>`}</div>`;
+}
+function chatConv(){
+  return `<div class="card"><div class="r p" style="border-bottom:1px solid var(--bd)"><button class="ib" data-bk>${I("back")}</button>${avw(peer)}<div class="sp"><b>${esc(U(peer).name)}</b><div class="m" id="pst"></div></div></div><div class="chat" id="msgs"></div><div class="emp" id="emp" hidden>${FACES.map(f=>`<span data-em="${f}">${f}</span>`).join("")}</div><div class="r p"><label class="ib" style="cursor:pointer">${I("img")}<input id="cimg" type="file" accept="image/*" hidden></label><button class="ib" data-emo>${I("smile")}</button><input id="ci" placeholder="${T("စာရိုက်ပါ...","Type a message...")}" style="flex:1;min-width:0;margin:0"><button class="btn sm gr" data-send>${I("send","width:18px;height:18px")}</button></div></div>`;
+}
+function rChat(){
+  if(peer)return chatConv();
+  const tt=i=>(lastM[i]||[])[0]?.t||0;
+  const ids=Object.keys(users).filter(i=>i!==me.uid&&(!q||(U(i).name||"").toLowerCase().includes(q))).sort((a,b)=>tt(b)-tt(a));
+  return `<div class="h" style="margin-top:0">${T("စာများ","Messages")}</div><div class="card">${ids.map(i=>{const n=unreadN(i);return `<div class="r p" data-dm="${i}" style="cursor:pointer">${avw(i)}<b class="sp">${esc(U(i).name)}</b>${n?`<i class="bdg" style="position:static;border:0">${n>9?"9+":n}</i>`:""}</div>`}).join("")||`<div class="p m">${T("မတွေ့ပါ","Nothing found")}</div>`}</div>`;
+}
+function paintMsgs(){
+  const m=$("#msgs");if(!m||!peer)return;
+  $("#pst").innerHTML=seen(peer);
+  m.innerHTML=dmMsgs.map(x=>`<div class="msg ${x.from===me.uid?"me":""}">${x.image?`<img src="${esc(x.image)}">`:""}${x.text?esc(x.text):""}</div>`).join("");
+  m.scrollTop=m.scrollHeight;
+}
+function rProf(){
+  const id=view||me.uid,u=U(id),isMe=id===me.uid;
+  const fl=(isMe?accIds():(u.fl||[])).filter(i=>users[i]);
+  const mine=posts.filter(p=>p.uid===id);
+  let h=!isMe?`<button class="btn sm s" data-bk style="margin-bottom:10px">${I("back","width:16px;height:16px")} ${T("နောက်သို့","Back")}</button>`:"";
+  h+=`<div class="card"><div class="cover"${u.cover?` style="background:url('${esc(u.cover)}') center/cover"`:""}></div><div class="pc"><span class="aw"><img class="big" src="${esc(av(id))}">${on(id)?'<i class="dot" style="width:18px;height:18px;right:6px;bottom:6px"></i>':""}</span><div style="font-size:22px;font-weight:800">${esc(u.name)}</div><div class="m">${on(id)?"🟢 Online":"Offline"}</div>${u.bio?`<div class="bio">${esc(u.bio)}</div>`:""}<div class="m" style="line-height:1.7">${u.lives?`🏠 ${esc(u.lives)}<br>`:""}${u.work?`💼 ${esc(u.work)}<br>`:""}👥 ${T(`သူငယ်ချင်း ${fl.length} ယောက်`,`${fl.length} friends`)}</div><div class="r" style="justify-content:center;margin-top:12px;flex-wrap:wrap">${isMe?`<button class="btn sm g" data-pedit>${T("Profile ပြင်မယ်","Edit profile")}</button>`:`${fbtn(id)}<button class="btn sm s" data-dm="${id}">${T("စာပို့မယ်","Message")}</button>`}</div></div></div>`;
+  h+=`<div class="seg" style="margin-bottom:14px">${[["posts",T("ပို့စ်","Posts")],["photos",T("ဓာတ်ပုံ","Photos")],["friends",T("သူငယ်ချင်း","Friends")]].map(([k,n])=>`<button class="${ptab===k?"on":""}" data-pt="${k}">${n}</button>`).join("")}</div>`;
+  if(ptab==="photos"){const ph=mine.filter(p=>p.image);h+=`<div class="card">${ph.length?`<div class="pg">${ph.map(p=>`<img data-lb src="${esc(p.image)}" loading="lazy">`).join("")}</div>`:`<div class="p m">${T("ဓာတ်ပုံ မရှိသေးပါ","No photos yet")}</div>`}</div>`}
+  else if(ptab==="friends")h+=`<div class="card">${fl.map(person).join("")||`<div class="p m">${T("သူငယ်ချင်း မရှိသေးပါ","No friends yet")}</div>`}</div>`;
+  else h+=mine.map(postCard).join("")||`<div class="card p m">${T("ပို့စ်မရှိသေးပါ။","No posts yet.")}</div>`;
+  return h;
+}
+function rSet(){
+  const th=ls("th")||"auto";
+  return `<div class="h" style="margin-top:0">${T("အသွင်အပြင်","Appearance")}</div><div class="seg">${[["auto","auto",T("အလိုအလျောက်","Auto")],["light","sun",T("နေ့","Light")],["dark","moon",T("ည","Dark")]].map(([k,ic,n])=>`<button class="${th===k?"on":""}" data-th="${k}">${I(ic)}<span>${n}</span></button>`).join("")}</div>
+  <div class="h">${T("ဘာသာစကား","Language")}</div><div class="seg" style="grid-template-columns:1fr 1fr"><button class="${lang==="my"?"on":""}" data-lg="my">မြန်မာ</button><button class="${lang==="en"?"on":""}" data-lg="en">English</button></div>
+  <div class="h">${T("ပို့စ်အသစ်၏ မူလ privacy","Default post privacy")}</div><select id="sdv">${VIS.map(([v])=>`<option value="${v}" ${(U(me.uid).defVis||"public")===v?"selected":""}>${vlab(v)}</option>`).join("")}</select>
+  <div class="h">${T("မြေပုံ","Map")}</div><label class="row"><span>🛰 ${T("Satellite ပုံ ပြမယ်","Satellite view")}</span><span class="tg"><input type="checkbox" id="tsat" ${sat?"checked":""}><i></i></span></label>
+  <div class="h">${T("အကောင့်","Account")}</div><button class="row" data-pedit><span>${T("Profile ပြင်မယ်","Edit profile")}</span>${I("edit")}</button><a class="row" href="/privacy.html"><span>Privacy Policy</span>${I("lock")}</a><button class="row" data-out style="color:#ff6b73"><span>${T("ထွက်မယ်","Logout")}</span>${I("out")}</button>`;
+}
+function badges(){
+  const n=notifs.filter(x=>!x.read).length,c=Object.keys(lastM).filter(i=>unreadN(i)>0).length;
+  $("#ab").hidden=!n;$("#ab").textContent=n>9?"9+":n;$("#cb").hidden=!c;$("#cb").textContent=c;
+}
+function render(){
+  if(!me||$("#app").hidden)return;
+  badges();
+  if(cur==="map")return;
+  if(cur==="chat"&&peer&&$("#msgs")&&!fullR){paintMsgs();return}
+  fullR=false;
+  const k=document.activeElement?.dataset?.ci,v=document.activeElement?.value;
+  $("#main").innerHTML=({home:rHome,mkt:rMkt,chat:rChat,alerts:rAlerts,me:rProf,set:rSet}[cur]||rHome)();
+  if(cur==="chat"&&peer)paintMsgs();
+  if(k){const i=$(`[data-ci="${k}"]`);if(i){i.value=v;i.focus()}}
+}
+function go(v){
+  cur=v;$("#mnu").hidden=true;closeTp();
+  $("#main").hidden=v==="map";$("#s-map").hidden=v!=="map";
+  if(v==="alerts"){const un=notifs.filter(x=>!x.read);fresh=new Set(un.map(x=>x.id));if(navigator.onLine)un.forEach(x=>updateDoc(doc(db,"notifs",x.id),{read:true}).catch(()=>{}))}
+  navOn();fullR=true;
+  if(v==="map")initMap();else render();
+  scrollTo(0,0);
+}
+function openProfile(id){if(cur!=="me")bk=cur;view=id;ptab="posts";go("me")}
+
+// ---------- topic menu (+) ----------
+const closeTp=()=>{$("#tp").hidden=true;$(".fab")?.classList.remove("open")};
+function toggleTp(){
+  const tp=$("#tp"),open=tp.hidden;
+  if(open)tp.innerHTML=CATS.filter(c=>c[0]!=="home").map((c,i)=>`<button data-tp="${c[0]}" style="animation-delay:${i*40}ms"><span class="e">${c[1]}</span>${T(c[2],c[3])}</button>`).join("")+`<button data-tp="new" style="animation-delay:160ms"><span class="e">✏️</span>${T("ပို့စ်တင်","Post")}</button>`;
+  tp.hidden=!open;$(".fab").classList.toggle("open",open);
+}
+
+// ---------- compose post ----------
+const syncPost=()=>{const b=$("#pbtn");if(b)b.disabled=posting||(!$("#txt").value.trim()&&!pfile)};
+const catsUI=()=>{$("#cats").innerHTML=CATS.map(c=>`<button class="chip ${c[0]===pcat?"on":""}" data-cc="${c[0]}">${c[1]} ${T(c[2],c[3])}</button>`).join("")};
+function openCo(pick){
+  pfile=null;pcat=topic||"home";
+  $("#co").hidden=false;
+  $("#co").innerHTML=`<div class="coh"><button class="ib" data-cox>${I("x")}</button><b class="sp" style="text-align:center">${T("ပို့စ်အသစ်","New post")}</b><button class="btn sm" id="pbtn" disabled>${T("တင်မယ်","Post")}</button></div><div class="r p"><img class="av" src="${esc(av(me.uid))}"><div><b>${esc(U(me.uid).name)}</b><br><select id="cvis" class="vsel">${VIS.map(([v])=>`<option value="${v}">${vlab(v)}</option>`).join("")}</select></div></div><textarea id="txt" placeholder="${T("ဘာတွေ စဉ်းစားနေလဲ?","What's on your mind?")}"></textarea><div id="prev" style="padding:0 16px 8px"></div><div class="cof"><div class="cats" id="cats"></div><label class="chip">${I("img","color:#2fd081")}<span>${T("ဓာတ်ပုံ","Photo")}</span><input id="pfile" type="file" accept="image/*" hidden></label></div>`;
+  $("#cvis").value=U(me.uid).defVis||"public";catsUI();
+  setTimeout(()=>pick?$("#pfile").click():$("#txt").focus(),60);
+}
+async function submitPost(){
+  if(offl())return;
+  const text=$("#txt").value.trim();if(!text&&!pfile)return;
+  const b=$("#pbtn");posting=true;b.disabled=true;b.textContent=T("တင်နေသည်...","Posting...");
+  try{
+    await addDoc(collection(db,"posts"),{uid:me.uid,text,image:pfile?await shrink(pfile,900):"",cat:pcat,visibility:$("#cvis").value,reactions:{},commentCount:0,createdAt:serverTimestamp()});
+    $("#co").hidden=true;topic=pcat==="home"?null:pcat;go("home");
+  }catch(e){alert(T("တင်မရပါ: ","Could not post: ")+(e.message||e))}
+  posting=false;if(b.isConnected){b.textContent=T("တင်မယ်","Post");syncPost()}
+}
+
+// ---------- My Day ----------
+function openScr(){
+  sBg=0;sFile=null;sURL="";
+  sheet(`<div class="r"><b class="sp">My Day</b><button class="btn sm gr" id="ssh">${T("မျှဝေမယ်","Share")}</button></div><div class="spv" id="spv" style="margin-top:12px"><textarea id="sctx" placeholder="${T("စာရေးပါ...","Type something...")}"></textarea></div><div class="r" id="scd" style="margin:12px 0"></div><label class="chip">${I("img","color:#2fd081")}<span>${T("ဓာတ်ပုံ","Photo")}</span><input id="sf" type="file" accept="image/*" hidden></label>`);
+  scrUI();
+}
+function scrUI(){
+  $("#spv").style.background=sFile?`url(${sURL}) center/cover`:BG[sBg];
+  $("#scd").innerHTML=BG.map((b,i)=>`<button class="cdot" data-sb="${i}" style="background:${b};${i===sBg&&!sFile?"border-color:#fff":""}"></button>`).join("");
+}
+async function shareStory(){
+  if(offl())return;const text=$("#sctx").value.trim();if(!text&&!sFile)return;
+  const b=$("#ssh");b.disabled=true;
+  try{await addDoc(collection(db,"stories"),{uid:me.uid,text,image:sFile?await shrink(sFile,720,.7):"",bg:sFile?"":BG[sBg],reactions:{},createdAt:serverTimestamp()});closeSheet()}
+  catch(e){alert(e.message);b.disabled=false}
+}
+function closeSv(){clearTimeout(svT);$("#sv").hidden=true}
+function showSv(){
+  clearTimeout(svT);
+  const a=sg[sv.uid]||[],s=a[sv.i];
+  if(!s){closeSv();return}
+  $("#sv").hidden=false;
+  $("#svb").innerHTML=a.map((_,k)=>`<i class="${k<sv.i?"f":k===sv.i?"a":""}"></i>`).join("");
+  $("#svh").innerHTML=`<img class="av" style="width:38px;height:38px" src="${esc(av(sv.uid))}"><div style="flex:1;min-width:0"><b>${esc(U(sv.uid).name)}</b><div class="m" style="color:#ddd">${ago(ts(s))}</div></div>${sv.uid===me.uid?`<button class="svx" data-sx="del">${I("trash")}</button>`:""}<button class="svx" data-sx="close">${I("x")}</button>`;
+  $("#svc").style.background=s.image?"#000":(s.bg||BG[0]);
+  $("#svc").innerHTML=(s.image?`<img src="${esc(s.image)}">`:"")+(s.text?`<div class="svt ${s.image?"cap":""}">${esc(s.text)}</div>`:"");
+  svBar();
+  svT=setTimeout(()=>{sv.i++;showSv()},5000);
+}
+function svBar(){
+  const s=(sg[sv.uid]||[])[sv.i];if(!s){$("#svr").innerHTML="";return}
+  const rs=s.reactions||{},mine=rs[me.uid];
+  const who=sv.uid===me.uid?Object.entries(rs).map(([u,e])=>`${e} ${esc(U(u).name)}`).join(" · "):"";
+  $("#svr").innerHTML=`<div class="em">${EMO.map(e=>`<span data-sr="${e}" class="${mine===e?"on":""}">${e}</span>`).join("")}</div>${who?`<div class="who">${who}</div>`:""}`;
+}
+function reactStory(e){
+  const s=(sg[sv.uid]||[])[sv.i];if(!s)return;
+  const val=s.reactions?.[me.uid]===e?null:e;
+  s.reactions={...(s.reactions||{})};if(val)s.reactions[me.uid]=val;else delete s.reactions[me.uid];
+  svBar();
+  act(async()=>{await updateDoc(doc(db,"stories",s.id),{[`reactions.${me.uid}`]:val===null?deleteField():val});if(val)notify(s.uid,"sreact",{emoji:val})});
+}
+function delStory(){const s=(sg[sv.uid]||[])[sv.i];if(!s||!confirm(T("ဖျက်မလား?","Delete this?")))return;closeSv();act(()=>deleteDoc(doc(db,"stories",s.id)))}
+
+// ---------- market compose ----------
+const mtUI=()=>$$(".tsw button").forEach(b=>b.classList.toggle("on",b.dataset.mt===mc.type));
+function openMkt(m){
+  mc={type:m?.type||"sell",file:null,editId:m?.id||null,lat:m?.lat??null,lng:m?.lng??null,img:m?.image||""};
+  sheet(`<div class="r"><b class="sp">${m?T("ပြင်မယ်","Edit"):T("ရောင်း/ဝယ်ဖို့ တင်မယ်","Post to market")}</b><button class="ib" data-sheetx>${I("x")}</button></div>
+  <div class="tsw" style="margin-top:12px"><button class="sell" data-mt="sell">${T("ရောင်းမယ်","SELL")}</button><button class="buy" data-mt="buy">${T("ဝယ်မယ်","BUY")}</button></div>
+  <label class="mph" id="mph" style="${mc.img?`background-image:url('${esc(mc.img)}')`:""}"><span id="mphl" ${mc.img?"hidden":""}>${I("img")} ${T("ဓာတ်ပုံ ထည့်မယ်","Add photo")}</span><input id="mfile" type="file" accept="image/*" hidden></label>
+  <input id="mt" placeholder="${T("ပစ္စည်းအမည် (ဥပမာ - ရှပ်အင်္ကျီ)","Item name")}" value="${esc(m?.title||"")}">
+  <input id="mp" placeholder="${T("ဈေးနှုန်း","Price")}" value="${esc(m?.price||"")}">
+  <textarea id="mx" rows="3" placeholder="${T("အသေးစိတ် ရေးပါ...","Describe...")}">${esc(m?.text||"")}</textarea>
+  <div class="r"><input id="ml" placeholder="${T("နေရာ (location)","Location")}" value="${esc(m?.location||"")}" style="flex:1;min-width:0"><button class="btn sm s" data-mgps>${I("pin","width:16px;height:16px")} GPS</button></div>
+  <label class="row"><span>🚚 ${T("Delivery ပို့ပေးမယ်","Delivery")}</span><span class="tg"><input type="checkbox" id="md" ${m?.delivery?"checked":""}><i></i></span></label>
+  <button class="btn w" id="msv" style="margin-top:14px">${m?T("သိမ်းမယ်","Save"):T("တင်မယ်","Post")}</button>`);
+  mtUI();
+}
+async function saveMkt(){
+  if(offl())return;
+  const title=$("#mt").value.trim(),text=$("#mx").value.trim();
+  if(!title&&!text&&!mc.file&&!mc.img)return;
+  const b=$("#msv");b.disabled=true;
+  const data={type:mc.type,title,price:$("#mp").value.trim(),text,location:$("#ml").value.trim(),lat:mc.lat,lng:mc.lng,delivery:$("#md").checked};
+  try{
+    if(mc.file)data.image=await shrink(mc.file,900);
+    if(mc.editId)await updateDoc(doc(db,"market",mc.editId),{...data,edited:true});
+    else await addDoc(collection(db,"market"),{...data,image:data.image||"",uid:me.uid,reactions:{},commentCount:0,createdAt:serverTimestamp()});
+    closeSheet();mseg="all";if(cur!=="mkt")go("mkt");
+  }catch(e){alert(e.message);b.disabled=false}
+}
+
+// ---------- profile edit ----------
+function openPedit(){
+  const m=U(me.uid);
+  sheet(`<div class="r"><b class="sp">${T("Profile ပြင်မယ်","Edit profile")}</b><button class="ib" data-sheetx>${I("x")}</button></div>
+  <label class="btn s w" style="margin-top:12px">${T("📷 Profile ပုံပြောင်းမယ်","📷 Change photo")}<input id="avf" type="file" accept="image/*" hidden></label>
+  <label class="btn s w">${T("🖼 Cover ပြောင်းမယ်","🖼 Change cover")}<input id="cvf" type="file" accept="image/*" hidden></label>
+  <input id="epn" placeholder="${T("နာမည်","Name")}" value="${esc(m.name||"")}">
+  <textarea id="epb" rows="2" placeholder="Bio">${esc(m.bio||"")}</textarea>
+  <input id="epl" placeholder="${T("🏠 နေရပ်","🏠 Lives in")}" value="${esc(m.lives||"")}">
+  <input id="epw" placeholder="${T("💼 အလုပ်","💼 Work")}" value="${esc(m.work||"")}">
+  <button class="btn w" id="psave" style="margin-top:10px">${T("သိမ်းမယ်","Save")}</button>`);
+}
+
+// ---------- map ----------
+let map=null,tile=null,mlay=null,pins=[];
+function initMap(){
+  $("#mlist").innerHTML=PLACES.map((p,i)=>`<button class="row" data-pl="${i}"><span>📍 ${T(p[1],p[0])}</span><span class="m">${p[0]}</span></button>`).join("");
+  if(!window.L){$("#map").innerHTML=`<div class="p m">${T("မြေပုံ မဖွင့်နိုင်ပါ (အင်တာနက်စစ်ပါ)","Map unavailable")}</div>`;return}
+  requestAnimationFrame(()=>{
+    const LF=window.L;
+    if(!map){map=LF.map("map",{zoomControl:false}).setView([25.6,97.0],7);LF.control.zoom({position:"bottomright"}).addTo(map);mlay=LF.layerGroup().addTo(map)}
+    pins.forEach(m=>m.remove());
+    pins=PLACES.map((p,i)=>LF.marker([p[2],p[3]],{icon:LF.divIcon({className:"pin",html:`<i></i><span>${T(p[1],p[0])}</span>`,iconSize:[0,0]})}).on("click",()=>pickPlace(i)).addTo(map));
+    if(tile)map.removeLayer(tile);
+    tile=sat?LF.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Tiles © Esri"}):LF.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
+    tile.addTo(map);
+    mlay.clearLayers();
+    mkt.filter(m=>m.lat!=null&&m.lng!=null).forEach(m=>LF.circleMarker([m.lat,m.lng],{radius:8,color:"#fff",weight:2,fillColor:m.type==="buy"?"#22b56b":"#e5343d",fillOpacity:1}).bindPopup(esc(m.title||"")+(m.price?" · "+esc(m.price):"")).addTo(mlay));
+    map.invalidateSize();
+  });
+}
+function pickPlace(i){const p=PLACES[i];map.flyTo([p[2],p[3]],11);pins.forEach((m,j)=>m.getElement()?.classList.toggle("on",j===i))}
+
+// ---------- chat ----------
+const cid=()=>[me.uid,peer].sort().join("_");
+function openChat(id){
+  if(!id||id===me.uid)return;
+  peer=id;dmMsgs=[];if(unDM)unDM();
+  unDM=onSnapshot(query(collection(db,"dms",cid(),"messages"),orderBy("createdAt"),limit(200)),s=>{dmMsgs=s.docs.map(d=>d.data());R();markRead()},e=>console.error(e));
+  go("chat");setTimeout(()=>$("#ci")?.focus(),80);
+}
+function closeChat(){peer=null;if(unDM){unDM();unDM=null}dmMsgs=[];fullR=true;render()}
+function sendMsg(){
+  const i=$("#ci"),text=i?.value.trim();if(!text||!peer||offl())return;
+  i.value="";act(()=>addDoc(collection(db,"dms",cid(),"messages"),{from:me.uid,text,createdAt:serverTimestamp()}));
+}
+
+// ---------- comments ----------
+const subbed=new Set();
+function subC(k,id){const key=k+id;if(subbed.has(key))return;subbed.add(key);onSnapshot(query(collection(db,k,id,"comments"),orderBy("createdAt")),s=>{comments[key]=s.docs.map(d=>d.data());R()})}
+
+// ---------- events ----------
+document.addEventListener("click",e=>{
+  const c=s=>e.target.closest(s);let x;
+  if(!c("#mnu,#mb"))$("#mnu").hidden=true;
+  if(!c("#tp,[data-fab]"))closeTp();
+  if(!c(".pw"))$$(".pm").forEach(m=>m.hidden=true);
+  if(c("#lb")){$("#lb").hidden=true;return}
+  if(e.target.id==="ov"){closeSheet();return}
+  if(c("#mb")){$("#mnu").hidden=!$("#mnu").hidden;return}
+  if(x=c("[data-v]")){const v=x.dataset.v;if(v==="home")topic=null;if(v==="me")view=me.uid;go(v);return}
+  if(c("[data-out]")){logout();return}
+  if(c("[data-fab]")){toggleTp();return}
+  if(x=c("[data-tp]")){const k=x.dataset.tp;closeTp();if(k==="new")openCo();else{topic=k==="home"?null:k;go("home")}return}
+  if(x=c("[data-compose]")){openCo(x.dataset.compose==="photo");return}
+  if(c("[data-cox]")){$("#co").hidden=true;return}
+  if(c("[data-sheetx]")){closeSheet();return}
+  if(c("#pbtn")){submitPost();return}
+  if(x=c("[data-cc]")){pcat=x.dataset.cc;catsUI();return}
+  if(x=c("[data-sr]")){reactStory(x.dataset.sr);return}
+  if(x=c("[data-sz]")){sv.i=Math.max(0,sv.i+(+x.dataset.sz));showSv();return}
+  if(x=c("[data-sx]")){x.dataset.sx==="close"?closeSv():delStory();return}
+  if(x=c("[data-sb]")){sBg=+x.dataset.sb;sFile=null;if($("#sf"))$("#sf").value="";scrUI();return}
+  if(c("#ssh")){shareStory();return}
+  if(x=c("[data-s]")){if(x.dataset.s==="new")openScr();else if(sg[x.dataset.s]?.length){sv={uid:x.dataset.s,i:0};showSv()}return}
+  if(x=c("[data-lb]")){$("#lb img").src=x.src;$("#lb").hidden=false;return}
+  if(x=c("[data-n]")){
+    const t=x.dataset.t,id=x.dataset.p,col=x.dataset.col;
+    if(t==="friend")openProfile(x.dataset.u);
+    else if(t==="sreact"){go("home");if(sg[me.uid]?.length){sv={uid:me.uid,i:0};showSv()}}
+    else if(col==="market"){go("mkt");setTimeout(()=>document.querySelector(`[data-id="${id}"]`)?.scrollIntoView({behavior:"smooth",block:"center"}),80)}
+    else{const p=posts.find(z=>z.id===id);topic=p&&catOf(p)!=="home"?catOf(p):null;go("home");setTimeout(()=>document.querySelector(`[data-id="${id}"]`)?.scrollIntoView({behavior:"smooth",block:"center"}),80)}
+    return}
+  if(x=c("[data-f]")){friendAct(x.dataset.f,x.dataset.u);return}
+  if(x=c("[data-dm]")){openChat(x.dataset.dm);return}
+  if(x=c("[data-pf]")){openProfile(x.dataset.pf);return}
+  if(c("[data-bk]")){if(cur==="chat"&&peer)closeChat();else{view=null;go(bk||"home")}return}
+  if(x=c("[data-pt]")){ptab=x.dataset.pt;fullR=true;render();return}
+  if(c("[data-pedit]")){openPedit();return}
+  if(c("#psave")){act(async()=>{const n=$("#epn").value.trim();await updateDoc(doc(db,"users",me.uid),{...(n?{name:n}:{}),bio:$("#epb").value.trim(),lives:$("#epl").value.trim(),work:$("#epw").value.trim()});closeSheet()});return}
+  if(x=c("[data-seg]")){mseg=x.dataset.seg;render();return}
+  if(c("[data-mnew]")){openMkt();return}
+  if(x=c("[data-mt]")){mc.type=x.dataset.mt;mtUI();return}
+  if(c("[data-mgps]")){navigator.geolocation?.getCurrentPosition(p=>{mc.lat=p.coords.latitude;mc.lng=p.coords.longitude;if(!$("#ml").value)$("#ml").value=T("လက်ရှိနေရာ","My location")},()=>alert(T("နေရာ မရနိုင်ပါ (Location ခွင့်ပြုပါ)","Location unavailable")));return}
+  if(c("#msv")){saveMkt();return}
+  if(x=c("[data-th]")){ls("th",x.dataset.th);applyTheme();render();return}
+  if(x=c("[data-lg]")){lang=x.dataset.lg;ls("lang",lang);applyStatic();fullR=true;render();return}
+  if(x=c("[data-pl]")){pickPlace(+x.dataset.pl);return}
+  if(c("#loc")){if(map)navigator.geolocation?.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];map.flyTo(ll,13);window.L.circleMarker(ll,{radius:9,color:"#fff",weight:3,fillColor:"#1877f2",fillOpacity:1}).addTo(mlay)},()=>alert(T("နေရာ မရနိုင်ပါ (Location ခွင့်ပြုပါ)","Location unavailable")));return}
+  if(x=c("[data-em]")){const i=$("#ci");if(i){i.value+=x.dataset.em;i.focus()}return}
+  if(c("[data-emo]")){$("#emp").hidden=!$("#emp").hidden;return}
+  if(c("[data-send]")){sendMsg();return}
+
+  const ta=c("[data-a]");if(!ta)return;
+  const card=ta.closest(".card[data-id]"),k=card?.dataset.k,id=card?.dataset.id,a=ta.dataset.a;
+  const p=(k==="market"?mkt:posts).find(z=>z.id===id);if(!p)return;
+  if(a==="menu"){const m=ta.parentElement.querySelector(".pm"),was=m.hidden;$$(".pm").forEach(z=>z.hidden=true);m.hidden=!was;return}
+  if(a==="react"||a==="like"){
+    const mine=p.reactions?.[me.uid];
+    const val=a==="react"?(ta.dataset.e===mine?null:ta.dataset.e):(mine?null:"👍");
+    act(async()=>{await updateDoc(doc(db,k,id),{[`reactions.${me.uid}`]:val===null?deleteField():val});if(val)notify(p.uid,"react",{postId:id,col:k,emoji:val})});
+    return}
+  if(a==="cm"){const key=k+id;if(openC.has(key))openC.delete(key);else{openC.add(key);subC(k,id)}render();return}
+  $$(".pm").forEach(z=>z.hidden=true);
+  if(a==="edit"){if(k==="market")openMkt(p);else{const v=prompt(T("ပို့စ်ကို ပြင်ပါ","Edit your post"),p.text||"");if(v!==null)act(()=>updateDoc(doc(db,"posts",id),{text:v.trim(),edited:true}))}return}
+  if(a==="vis"){act(()=>updateDoc(doc(db,"posts",id),{visibility:ta.dataset.v}));return}
+  if(a==="del"){if(confirm(T("ဖျက်မလား?","Delete this?")))act(()=>deleteDoc(doc(db,k,id)));return}
+  if(a==="share"){
+    if(k==="posts"){
+      if((p.visibility||"public")!=="public"){alert(T("Public ပို့စ်ကိုသာ မျှဝေလို့ရပါတယ်","Only public posts can be shared"));return}
+      const note=prompt(T("မှတ်ချက်ထည့်မလား? (မထည့်လည်းရ)","Add a comment? (optional)"));if(note===null)return;
+      const s=p.shared||p;
+      act(()=>addDoc(collection(db,"posts"),{uid:me.uid,text:note,image:"",cat:catOf(p),visibility:U(me.uid).defVis||"public",reactions:{},commentCount:0,createdAt:serverTimestamp(),shared:{uid:s.uid,text:s.text||"",image:s.image||""}}).then(()=>{notify(s.uid,"share",{postId:id,col:"posts"});alert(T("မျှဝေပြီးပါပြီ ✅","Shared ✅"))}));
+    }else{
+      const note=prompt(T("မှတ်ချက်ထည့်မလား? (ဈေးကွက်ထဲမှာပဲ မျှဝေမယ်)","Add a note? (shared in Market only)"));if(note===null)return;
+      const s=p.shared||p;
+      act(()=>addDoc(collection(db,"market"),{uid:me.uid,type:s.type||"sell",title:"",price:"",text:note,image:"",location:"",delivery:false,reactions:{},commentCount:0,createdAt:serverTimestamp(),shared:{uid:s.uid,type:s.type||"sell",title:s.title||"",price:s.price||"",text:s.text||"",image:s.image||"",location:s.location||"",lat:s.lat??null,lng:s.lng??null,delivery:!!s.delivery}}).then(()=>{notify(s.uid,"share",{postId:id,col:"market"});alert(T("မျှဝေပြီးပါပြီ ✅","Shared ✅"))}));
+    }
+  }
+});
+document.addEventListener("change",async e=>{
+  const t=e.target,f=t.files?.[0];
+  if(t.id==="pfile"){pfile=f||null;$("#prev").innerHTML=f?`<img src="${URL.createObjectURL(f)}" style="max-width:100%;max-height:240px;border-radius:14px">`:"";syncPost()}
+  else if(t.id==="sf"){sFile=f||null;sURL=f?URL.createObjectURL(f):"";scrUI()}
+  else if(t.id==="mfile"&&f){mc.file=f;$("#mph").style.backgroundImage=`url(${URL.createObjectURL(f)})`;$("#mphl").hidden=true}
+  else if(t.id==="avf"&&f)act(async()=>{await updateDoc(doc(db,"users",me.uid),{photo:await shrink(f,300)});t.value=""});
+  else if(t.id==="cvf"&&f)act(async()=>{await updateDoc(doc(db,"users",me.uid),{cover:await shrink(f,640,.6)});t.value=""});
+  else if(t.id==="cimg"&&f&&peer)act(async()=>{await addDoc(collection(db,"dms",cid(),"messages"),{from:me.uid,text:"",image:await shrink(f,800,.6),createdAt:serverTimestamp()});t.value=""});
+  else if(t.id==="sdv")act(()=>updateDoc(doc(db,"users",me.uid),{defVis:t.value}));
+  else if(t.id==="tsat"){sat=t.checked;ls("sat",sat?"1":"0")}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="txt")syncPost();
+  if(e.target.id==="q"){q=e.target.value.trim().toLowerCase();R()}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter")return;
+  const t=e.target;
+  if(t.id==="ci"){sendMsg();return}
+  const ci=t.dataset?.ci;if(!ci)return;
+  const [k,id]=ci.split("|"),text=t.value.trim();if(!text||offl())return;t.value="";
+  const x=(k==="market"?mkt:posts).find(z=>z.id===id);
+  act(async()=>{await addDoc(collection(db,k,id,"comments"),{uid:me.uid,text,createdAt:serverTimestamp()});await updateDoc(doc(db,k,id),{commentCount:increment(1)});notify(x?.uid,"comment",{postId:id,col:k})});
+});
+let lp;
+document.addEventListener("touchstart",e=>{
+  if(!e.target.closest(".lw"))$$(".pk.show").forEach(z=>z.classList.remove("show"));
+  const b=e.target.closest('[data-a="like"]');if(!b)return;
+  lp=setTimeout(()=>b.parentElement.querySelector(".pk").classList.add("show"),350)},{passive:true});
 document.addEventListener("touchend",()=>clearTimeout(lp));
-document.addEventListener("change",e=>{const k=e.target.dataset.set;if(k)act(()=>updateDoc(doc(db,"users",me.uid),{[k]:e.target.type=="checkbox"?e.target.checked:e.target.value}))});
-document.addEventListener("keydown",e=>{const i=e.target.dataset?.ci;if(!i||e.key!="Enter")return;const text=e.target.value.trim();if(!text)return;e.target.value="";
-  act(async()=>{await addDoc(collection(db,"posts",i,"comments"),{uid:me.uid,text,createdAt:serverTimestamp()});await updateDoc(doc(db,"posts",i),{commentCount:increment(1)});notify(posts.find(x=>x.id==i)?.uid,"comment",{postId:i})})});
+
+// ---------- online / offline ----------
+let offT;
+const netUI=()=>{
+  const b=$("#off");clearTimeout(offT);
+  if(!navigator.onLine){b.textContent=T("📴 အင်တာနက် မရှိပါ · Offline mode (ဖတ်ရုံသာ)","📴 Offline mode (read only)");b.style.background="#444";b.hidden=false}
+  else if(!b.hidden){b.textContent=T("🟢 အင်တာနက် ပြန်ရပါပြီ","🟢 Back online");b.style.background="#1f9d55";offT=setTimeout(()=>{b.hidden=true},2500);beat()}
+};
+addEventListener("online",netUI);addEventListener("offline",netUI);netUI();
+
+applyStatic();
 </script>
 </body></html>
