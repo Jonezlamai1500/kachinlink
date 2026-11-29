@@ -1,0 +1,11 @@
+{
+  "name": "Kachin Link",
+  "short_name": "Kachin Link",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c2318",
+  "theme_color": "#0c2318",
+  "icons": [
+    { "src": "/Kachinlink.png", "sizes": "192x192 512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
