@@ -4,12 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kachin Link</title>
 <meta name="theme-color" content="#0c2318">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<style>
 <link rel="icon" type="image/png" href="/Kachinlink.png">
 <link rel="apple-touch-icon" href="/Kachinlink.png">
 <link rel="manifest" href="/manifest.json">
-  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0c2318;--c:#133224;--c2:#1b4331;--bd:rgba(255,255,255,.09);--ink:#f2f4ee;--mut:#9db5a5;--gold:#e8b84a;--red:#e5343d;--grn:#22b56b;--blue:#1877f2;--sh:0 8px 24px rgba(0,0,0,.28)}
 html.light{--bg:#eef2ec;--c:#fff;--c2:#eef3ea;--bd:rgba(20,40,30,.09);--ink:#17231c;--mut:#5f7266;--sh:0 6px 20px rgba(20,40,30,.08)}
@@ -30,7 +29,9 @@ textarea{resize:none}
 .av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#4a5a50;flex:none}
 .aw{position:relative;display:inline-block;line-height:0;flex:none}
 .dot{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#31c552;border:2px solid var(--c)}
-.logo{font-size:22px;font-weight:800;letter-spacing:.2px}.logo .a{color:#ff4d57}.logo .b{color:#2fd081}
+.logo{font-size:22px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.logo::before{content:"";width:30px;height:30px;flex:none;border-radius:8px;background:url("/Kachinlink.png") center/cover no-repeat}
+.logo .a{color:#ff4d57}.logo .b{color:#2fd081}
 #boot{text-align:center;margin-top:30vh;font-size:32px;font-weight:800}
 #auth{width:calc(100% - 48px);max-width:340px;margin:9vh auto;padding:24px 18px;background:var(--c);border:1px solid var(--bd);border-radius:26px;text-align:center;box-shadow:var(--sh)}
 #hd{position:sticky;top:0;z-index:30;background:rgba(12,35,24,.86);backdrop-filter:blur(14px);padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;color:#f2f4ee}
@@ -220,7 +221,9 @@ textarea{resize:none}
 <div id="lb" hidden><img></div>
 <div id="off" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js">
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserPopupRedirectResolver,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,GoogleAuthProvider,FacebookAuthProvider,signInWithPopup,signInWithRedirect} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
