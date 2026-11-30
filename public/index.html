@@ -792,7 +792,7 @@ addEventListener("online",netUI);addEventListener("offline",netUI);netUI();
 
 applyStatic();
 </script>
-  <script>
+<script>
 (function(){
 var KEY='kl_orders';
 var PAYS=[
@@ -810,6 +810,8 @@ function sheet(html){
  o.addEventListener('click',function(e){if(e.target===o)o.remove()});
  document.body.appendChild(o);return o;
 }
+function payOf(id){return PAYS.filter(function(q){return q.id===id})[0]||PAYS[0]}
+
 function openBuy(it){
  var sel=null;
  var h='<div style="font-weight:800;font-size:18px">ဝယ်မယ်</div>'+
@@ -832,29 +834,72 @@ function openBuy(it){
   if(!sel)return;
   var a=load();
   a.unshift({id:Date.now(),title:it.title,price:it.price,seller:it.seller,pay:sel,time:new Date().toLocaleString()});
-  save(a);o.remove();toast('စာရင်းထဲ ထည့်ပြီးပါပြီ');refreshMenu();
+  save(a);o.remove();toast('စာရင်းထဲ ထည့်ပြီးပါပြီ');refreshTab();renderPanel();
  };
 }
-function openList(){
- var a=load();
- var h='<div style="font-weight:800;font-size:18px">ဝယ်ယူစာရင်း ('+a.length+')</div>';
- if(!a.length)h+='<div class="m" style="margin:14px 0">စာရင်းမရှိသေးပါ</div>';
+
+var panel=null,hidden=[];
+function refreshTab(){
+ document.querySelectorAll('.bzt4').forEach(function(t){t.textContent='စာရင်း ('+load().length+')'});
+}
+function renderPanel(){
+ if(!panel)return;
+ var a=load(),tot=0;
+ var h='<div class="h" style="margin-top:6px">ဝယ်ယူစာရင်း ('+a.length+')</div>';
+ if(!a.length)h+='<div class="card p m" style="text-align:center">စာရင်းမရှိသေးပါ။ ရောင်းမယ်ပို့စ်မှာ "ဝယ်မယ်" နှိပ်ပြီး ထည့်ပါ</div>';
  a.forEach(function(x){
-  var p=PAYS.filter(function(q){return q.id===x.pay})[0]||PAYS[0];
-  h+='<div class="ord"><span class="pl" style="width:40px;height:40px;background:'+p.bg+';color:'+p.fg+'">'+p.t+'</span><div class="sp"><b>'+esc(x.title)+'</b><div class="pr" style="padding:0;margin:0">'+esc(x.price)+'</div><div class="m">'+esc(p.n)+' · '+esc(x.time)+'</div></div><button class="btn s sm bzdel" data-id="'+x.id+'">ဖျက်</button></div>';
+  var p=payOf(x.pay);
+  tot+=parseInt(String(x.price||'').replace(/[^\d]/g,''),10)||0;
+  h+='<div class="ord"><span class="pl" style="width:40px;height:40px;background:'+p.bg+';color:'+p.fg+'">'+p.t+'</span><div class="sp"><b>'+esc(x.title)+'</b><div class="pr" style="padding:0;margin:0">'+esc(x.price)+'</div><div class="m">'+esc(p.n)+(x.seller?' · '+esc(x.seller):'')+'<br>'+esc(x.time)+'</div></div><button class="btn s sm bzdel" data-id="'+x.id+'">ဖျက်</button></div>';
  });
- h+='<button class="btn s w bzx" style="margin-top:14px">ပိတ်မယ်</button>';
- var o=sheet(h);
- o.querySelector('.bzx').onclick=function(){o.remove()};
- o.querySelectorAll('.bzdel').forEach(function(b){
-  b.onclick=function(){save(load().filter(function(x){return String(x.id)!==b.dataset.id}));o.remove();refreshMenu();openList()};
+ if(tot>0)h+='<div class="card p" style="margin-top:12px;display:flex;justify-content:space-between;font-weight:800"><span>စုစုပေါင်း</span><span class="pr" style="padding:0;margin:0">'+tot.toLocaleString('en-US')+' ks</span></div>';
+ panel.innerHTML=h;
+ panel.querySelectorAll('.bzdel').forEach(function(b){
+  b.onclick=function(){save(load().filter(function(x){return String(x.id)!==b.dataset.id}));refreshTab();renderPanel()};
  });
 }
-function refreshMenu(){
- var b=document.querySelector('.bzl');
- if(b)b.lastChild.textContent=' ဝယ်ယူစာရင်း ('+load().length+')';
+function restore(){
+ if(panel){panel.remove();panel=null}
+ hidden.forEach(function(e){e.style.display=''});hidden=[];
 }
+function showList(seg,btn){
+ restore();
+ Array.prototype.forEach.call(seg.children,function(b){b.classList.remove('on')});
+ btn.classList.add('on');
+ var host=seg;
+ while(!host.nextElementSibling&&host.parentNode&&host.parentNode.id!=='main'&&host.parentNode.id!=='app'&&host.parentNode!==document.body)host=host.parentNode;
+ var p=host.nextElementSibling;
+ while(p){
+  if(p.style.display!=='none'&&getComputedStyle(p).position!=='fixed')hidden.push(p);
+  p=p.nextElementSibling;
+ }
+ hidden.forEach(function(e){e.style.display='none'});
+ panel=document.createElement('div');
+ host.parentNode.insertBefore(panel,host.nextSibling);
+ renderPanel();
+}
+
 function scan(){
+ /* စာရင်း tab */
+ document.querySelectorAll('button').forEach(function(b){
+  var tx=b.textContent.trim();
+  if(tx.indexOf('အားလုံး')!==0||tx.length>14)return;
+  var seg=b.parentNode;
+  if(!seg||seg.querySelector('.bzt4'))return;
+  var all=seg.textContent;
+  if(all.indexOf('ရောင်းမယ်')<0||all.indexOf('ဝယ်မယ်')<0)return;
+  var t=document.createElement('button');
+  t.className=(b.className||'').replace(/\bon\b/,'').trim()+' bzt4';
+  t.textContent='စာရင်း ('+load().length+')';
+  seg.appendChild(t);
+  seg.style.gridTemplateColumns='repeat(4,1fr)';
+  t.onclick=function(){showList(seg,t)};
+  seg.addEventListener('click',function(e){
+   var x=e.target.closest('button');
+   if(x&&x!==t&&x.parentNode===seg)restore();
+  },true);
+ });
+ /* ဝယ်မယ် ခလုတ် */
  document.querySelectorAll('.card').forEach(function(c){
   if(c.dataset.bz)return;
   var b=c.querySelector('.badge.sell');
@@ -871,15 +916,9 @@ function scan(){
   };
   a.parentNode.insertBefore(w,a);
  });
- var m=document.getElementById('mnu');
- if(m&&!m.querySelector('.bzl')){
-  var l=document.createElement('button');
-  l.className='mi bzl';l.innerHTML='<span>🛒</span> ဝယ်ယူစာရင်း ('+load().length+')';
-  l.onclick=openList;m.insertBefore(l,m.firstChild);
- }
 }
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 scan();
 })();
-  </script>
+    </script>
 </body></html>
