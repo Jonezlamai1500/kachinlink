@@ -787,4 +787,94 @@ addEventListener("online",netUI);addEventListener("offline",netUI);netUI();
 
 applyStatic();
 </script>
+  <script>
+(function(){
+var KEY='kl_orders';
+var PAYS=[
+ {id:'kpay',n:'KBZPay (KPay)',bg:'#0a4ea3',fg:'#fff',t:'KPay'},
+ {id:'wave',n:'Wave Pay',bg:'#ffd400',fg:'#1a1a1a',t:'Wave'},
+ {id:'bank',n:'Mobile Banking',bg:'#1a9a5c',fg:'#fff',t:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>'}
+];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function toast(t){var d=document.createElement('div');d.id='bzt';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function sheet(html){
+ var o=document.createElement('div');o.className='ov';
+ o.innerHTML='<div class="sheet">'+html+'</div>';
+ o.addEventListener('click',function(e){if(e.target===o)o.remove()});
+ document.body.appendChild(o);return o;
+}
+function openBuy(it){
+ var sel=null;
+ var h='<div style="font-weight:800;font-size:18px">ဝယ်မယ်</div>'+
+ '<div class="card p" style="margin:10px 0 4px"><b>'+esc(it.title||'ပစ္စည်း')+'</b><div class="pr" style="padding:0">'+esc(it.price)+'</div>'+(it.seller?'<div class="m">ရောင်းသူ: '+esc(it.seller)+'</div>':'')+'</div>'+
+ '<div class="h">ငွေပေးချေမှုနည်းလမ်း ရွေးပါ</div>';
+ PAYS.forEach(function(p){
+  h+='<button class="pay" data-id="'+p.id+'"><span class="pl" style="background:'+p.bg+';color:'+p.fg+'">'+p.t+'</span><span>'+p.n+'</span></button>';
+ });
+ h+='<button class="btn gr w bzadd" style="margin-top:14px" disabled>စာရင်းထဲထည့်မယ်</button><button class="btn s w bzx">ပိတ်မယ်</button>';
+ var o=sheet(h);
+ var add=o.querySelector('.bzadd');
+ o.querySelectorAll('.pay').forEach(function(b){
+  b.onclick=function(){
+   o.querySelectorAll('.pay').forEach(function(x){x.classList.remove('on')});
+   b.classList.add('on');sel=b.dataset.id;add.disabled=false;
+  };
+ });
+ o.querySelector('.bzx').onclick=function(){o.remove()};
+ add.onclick=function(){
+  if(!sel)return;
+  var a=load();
+  a.unshift({id:Date.now(),title:it.title,price:it.price,seller:it.seller,pay:sel,time:new Date().toLocaleString()});
+  save(a);o.remove();toast('စာရင်းထဲ ထည့်ပြီးပါပြီ');refreshMenu();
+ };
+}
+function openList(){
+ var a=load();
+ var h='<div style="font-weight:800;font-size:18px">ဝယ်ယူစာရင်း ('+a.length+')</div>';
+ if(!a.length)h+='<div class="m" style="margin:14px 0">စာရင်းမရှိသေးပါ</div>';
+ a.forEach(function(x){
+  var p=PAYS.filter(function(q){return q.id===x.pay})[0]||PAYS[0];
+  h+='<div class="ord"><span class="pl" style="width:40px;height:40px;background:'+p.bg+';color:'+p.fg+'">'+p.t+'</span><div class="sp"><b>'+esc(x.title)+'</b><div class="pr" style="padding:0;margin:0">'+esc(x.price)+'</div><div class="m">'+esc(p.n)+' · '+esc(x.time)+'</div></div><button class="btn s sm bzdel" data-id="'+x.id+'">ဖျက်</button></div>';
+ });
+ h+='<button class="btn s w bzx" style="margin-top:14px">ပိတ်မယ်</button>';
+ var o=sheet(h);
+ o.querySelector('.bzx').onclick=function(){o.remove()};
+ o.querySelectorAll('.bzdel').forEach(function(b){
+  b.onclick=function(){save(load().filter(function(x){return String(x.id)!==b.dataset.id}));o.remove();refreshMenu();openList()};
+ });
+}
+function refreshMenu(){
+ var b=document.querySelector('.bzl');
+ if(b)b.lastChild.textContent=' ဝယ်ယူစာရင်း ('+load().length+')';
+}
+function scan(){
+ document.querySelectorAll('.card').forEach(function(c){
+  if(c.dataset.bz)return;
+  var b=c.querySelector('.badge.sell');
+  if(!b||b.closest('.shared'))return;
+  var a=c.querySelector('.acts');
+  if(!a)return;
+  c.dataset.bz='1';
+  var w=document.createElement('div');
+  w.style.cssText='padding:0 16px 12px';
+  w.innerHTML='<button class="btn gr w">🛒 ဝယ်မယ်</button>';
+  w.firstChild.onclick=function(){
+   var t=c.querySelector('.mt'),p=c.querySelector('.pr'),s=c.querySelector('.r b');
+   openBuy({title:t?t.textContent:'',price:p?p.textContent:'',seller:s?s.textContent:''});
+  };
+  a.parentNode.insertBefore(w,a);
+ });
+ var m=document.getElementById('mnu');
+ if(m&&!m.querySelector('.bzl')){
+  var l=document.createElement('button');
+  l.className='mi bzl';l.innerHTML='<span>🛒</span> ဝယ်ယူစာရင်း ('+load().length+')';
+  l.onclick=openList;m.insertBefore(l,m.firstChild);
+ }
+}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+scan();
+})();
+  </script>
 </body></html>
