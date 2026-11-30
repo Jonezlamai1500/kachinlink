@@ -9,6 +9,11 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
+.pay{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-top:8px;border-radius:16px;background:var(--c);border:2px solid var(--bd);text-align:left;font-weight:700;color:var(--ink)}
+.pay.on{border-color:var(--grn);background:var(--c2)}
+.pl{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.ord{display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--c);border:1px solid var(--bd);border-radius:16px;margin-top:8px}
+#bzt{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:120;background:#1a9a5c;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0c2318;--c:#133224;--c2:#1b4331;--bd:rgba(255,255,255,.09);--ink:#f2f4ee;--mut:#9db5a5;--gold:#e8b84a;--red:#e5343d;--grn:#22b56b;--blue:#1877f2;--sh:0 8px 24px rgba(0,0,0,.28)}
 html.light{--bg:#eef2ec;--c:#fff;--c2:#eef3ea;--bd:rgba(20,40,30,.09);--ink:#17231c;--mut:#5f7266;--sh:0 6px 20px rgba(20,40,30,.08)}
